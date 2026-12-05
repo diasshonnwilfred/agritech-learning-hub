@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Production Deployment &amp; Architecture — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'resources_hub' %}">Resources</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Deployment &amp; Architecture</li>
+      </ol>
+    </nav>
+    <span class="font-mono-tag text-success">PRODUCTION READINESS · ENVIRONMENT, WHITENOISE &amp; GIT</span>
+    <h1 class="display-6 fw-bold mt-1 mb-1">Production Deployment &amp; Security Architecture</h1>
+    <p class="opacity-90 mb-0" style="max-width: 720px;">
+      Configured for Render and PythonAnywhere with environment-based secrets, WhiteNoise compressed static asset serving, Gunicorn WSGI, and structured Git branching.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="ag-surface p-4 h-100">
+          <div class="ag-stat-icon mb-3"><i class="bi bi-gear-wide-connected"></i></div>
+          <h2 class="h5 fw-bold">Live Runtime Configuration</h2>
+          <ul class="list-unstyled small d-grid gap-2 mt-3 mb-0">
+            <li><strong>DEBUG Mode:</strong> <code>{{ debug_mode }}</code> (driven by <code>DJANGO_DEBUG</code>)</li>
+            <li><strong>Database Backend:</strong> <code>{{ db_engine }}</code></li>
+            <li><strong>Media URL:</strong> <code>{{ media_url }}</code></li>
+            <li><strong>Allowed Hosts:</strong> <code>{{ allowed_hosts|join:", " }}</code></li>
+            <li><strong>Static Storage:</strong> <code class="text-break">{{ static_backend }}</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="ag-surface p-4 h-100">
+          <div class="ag-stat-icon mb-3"><i class="bi bi-file-earmark-code"></i></div>
+          <h2 class="h5 fw-bold">Deployment Artifacts Created</h2>
+          <ul class="list-unstyled small d-grid gap-2 mt-3 mb-0">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>requirements.txt</code> (Django, Pillow, WhiteNoise, Gunicorn, dotenv)</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>.env.example</code> (Secret-safe env template)</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>Procfile</code> &amp; <code>render.yaml</code></li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>DEPLOYMENT.md</code> (Render &amp; PythonAnywhere steps)</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>.gitignore</code> (Excludes <code>.env</code>, <code>db.sqlite3</code>, <code>media/</code>, <code>staticfiles/</code>)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="ag-surface p-4 h-100">
+          <div class="ag-stat-icon mb-3"><i class="bi bi-shield-lock"></i></div>
+          <h2 class="h5 fw-bold">Production Hardening</h2>
+          <ul class="list-unstyled small d-grid gap-2 mt-3 mb-0">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>SECURE_SSL_REDIRECT</code> when <code>DEBUG=False</code></li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>SESSION_COOKIE_SECURE</code> &amp; <code>CSRF_COOKIE_SECURE</code></li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>SECURE_HSTS_SECONDS</code> + <code>X_FRAME_OPTIONS='DENY'</code></li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><code>WhiteNoiseMiddleware</code> for compressed static files</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="ag-surface p-4">
+      <h2 class="h5 fw-bold mb-3"><i class="bi bi-terminal text-success me-2"></i>Production Build &amp; Verification Commands</h2>
+      <pre class="p-3 rounded-4 bg-pale-band border small mb-0">pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_agritech
+python manage.py collectstatic --noinput
+python manage.py check --deploy</pre>
+    </div>
+  </div>
+</section>
+{% endblock %}

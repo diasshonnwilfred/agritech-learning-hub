@@ -63,7 +63,7 @@ class Command(BaseCommand):
                 'expected_yield': '4.8 tons/hectare',
                 'water_requirement': 'High (1,100–1,400 mm)',
                 'ideal_temp': '22°C – 32°C',
-                'image_url': 'https://images.unsplash.com/photo-1709412443558-2a83ec415748?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1646928998297-5fb2a10aca27?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'Long-grain aromatic rice thriving in fertile alluvial plains with Alternate Wetting and Drying (AWD) '
                     'sensor-guided irrigation to cut methane emissions and conserve up to 25% water.'
@@ -78,7 +78,7 @@ class Command(BaseCommand):
                 'expected_yield': '5.6 tons/hectare',
                 'water_requirement': 'Moderate (450–600 mm)',
                 'ideal_temp': '14°C – 24°C',
-                'image_url': 'https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1786195919769-1fb550ecf9c5?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'High-protein, rust-resistant winter wheat cultivar well suited to precision nitrogen top-dressing '
                     'guided by NDVI drone imagery and zero-tillage seeding.'
@@ -108,7 +108,7 @@ class Command(BaseCommand):
                 'expected_yield': '38 tons/hectare (Controlled)',
                 'water_requirement': 'Ultra-Low (Recirculated 90% saved)',
                 'ideal_temp': '18°C – 24°C',
-                'image_url': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1583746033310-eff96ab31a39?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'Climate-controlled greenhouse leafy greens grown in automated nutrient film channels '
                     'with real-time pH, EC, and PAR light telemetry.'
@@ -138,7 +138,7 @@ class Command(BaseCommand):
                 'expected_yield': '22 tons/hectare',
                 'water_requirement': 'Low-Moderate (350–450 mm)',
                 'ideal_temp': '16°C – 25°C',
-                'image_url': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1777144408333-f0b2ab20af35?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'Fast-maturing nutrient-dense leafy crop cultivated in raised beds with solar-powered drip tape '
                     'and bio-compost mulching.'
@@ -168,7 +168,7 @@ class Command(BaseCommand):
                 'expected_yield': '2.5 tons/hectare',
                 'water_requirement': 'Low (320–450 mm)',
                 'ideal_temp': '20°C – 30°C',
-                'image_url': 'https://images.unsplash.com/photo-1714469914199-14ab69eae5f3?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1757518417812-e6af270bdd07?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'Drought-hardy post-monsoon grain and fodder crop thriving on residual moisture in Deccan '
                     'black soils with contour bund moisture conservation.'
@@ -183,7 +183,7 @@ class Command(BaseCommand):
                 'expected_yield': '2.2 tons/hectare (Made Tea)',
                 'water_requirement': 'High (1,500–2,500 mm)',
                 'ideal_temp': '18°C – 28°C',
-                'image_url': 'https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1785326505413-95f833e95b33?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'Perennial plantation crop flourishing on well-drained acidic hill slopes with shade-tree '
                     'agroforestry and selective two-leaf-and-a-bud plucking.'
@@ -198,7 +198,7 @@ class Command(BaseCommand):
                 'expected_yield': '2.1 tons/hectare',
                 'water_requirement': 'Low-Moderate (300–400 mm)',
                 'ideal_temp': '12°C – 25°C',
-                'image_url': 'https://plus.unsplash.com/premium_photo-1661963815989-35a225dda4e5?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1779212508125-a00136b5eb28?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'Low-erucic winter oilseed well suited for extensive cultivation and honeybee pollination synergy '
                     'across northern Indian plains.'
@@ -228,7 +228,7 @@ class Command(BaseCommand):
                 'expected_yield': '16 tons/hectare (Fresh Rhizome)',
                 'water_requirement': 'Moderate-High (1,200 mm)',
                 'ideal_temp': '18°C – 27°C',
-                'image_url': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1400&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1677148472698-52ddfc20a8a6?auto=format&fit=crop&w=1400&q=80',
                 'description': (
                     'High-value organic spice cultivated on mulched Himalayan and Meghalaya terraces with natural '
                     'leaf-litter compost and hillside drainage.'
@@ -239,10 +239,13 @@ class Command(BaseCommand):
 
         created_crops = []
         for item in crops_data:
-            crop, _ = Crop.objects.get_or_create(
+            crop, created = Crop.objects.get_or_create(
                 name=item['name'],
                 defaults={**item, 'created_by': admin_user},
             )
+            if not created and crop.image_url != item['image_url']:
+                crop.image_url = item['image_url']
+                crop.save(update_fields=['image_url'])
             created_crops.append(crop)
 
         tips_data = [
@@ -273,7 +276,7 @@ class Command(BaseCommand):
                 'category': 'Soil Health',
                 'priority': 'Essential',
                 'impact_metric': '+28% natural soil nitrogen retention',
-                'image_url': 'https://images.unsplash.com/photo-1466443679475-4c93a5aa58ed?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1545309451-fc04a9c4bc5b?auto=format&fit=crop&w=1200&q=80',
                 'summary': (
                     'Alternate heavy-feeding cereals like wheat and maize with chickpea or clover cover crops '
                     'to restore rhizobial nitrogen fixation and suppress soil-borne weeds.'
@@ -284,7 +287,7 @@ class Command(BaseCommand):
                 'category': 'Pest Control',
                 'priority': 'Seasonal',
                 'impact_metric': 'Reduces synthetic spray use by 60%',
-                'image_url': 'https://images.unsplash.com/photo-1777377371993-734aaec2fe22?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1500320821405-8fc1732209ca?auto=format&fit=crop&w=1200&q=80',
                 'summary': (
                     'Deploy solar pheromone traps and beneficial ladybird habitats along field perimeters to monitor '
                     'pest thresholds before applying targeted neem-based bio-controls.'
@@ -295,7 +298,7 @@ class Command(BaseCommand):
                 'category': 'Organic Farming',
                 'priority': 'Essential',
                 'impact_metric': 'Improves water holding by 22%',
-                'image_url': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1786206771329-63200fe8c7d7?auto=format&fit=crop&w=1200&q=80',
                 'summary': (
                     'Blend farmyard vermicompost with agricultural residue biochar prior to sowing to boost '
                     'cation exchange capacity and nourish beneficial rhizosphere microbes.'
@@ -306,7 +309,7 @@ class Command(BaseCommand):
                 'category': 'Irrigation',
                 'priority': 'Seasonal',
                 'impact_metric': 'Captures 45% more monsoon runoff',
-                'image_url': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1765052293572-433f50e3d020?auto=format&fit=crop&w=1200&q=80',
                 'summary': (
                     'Construct vegetated earthen contour bunds along gentle slopes in semi-arid regions to slow '
                     'runoff and recharge root-zone moisture for millets and pulses.'
@@ -317,7 +320,7 @@ class Command(BaseCommand):
                 'category': 'Harvest & Storage',
                 'priority': 'Essential',
                 'impact_metric': 'Cuts weevil & mold loss below 1%',
-                'image_url': 'https://images.unsplash.com/photo-1632666243899-817d6d7dfb0f?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1791551973389-44f83bd0c8af?auto=format&fit=crop&w=1200&q=80',
                 'summary': (
                     'Dry harvested cereal and pulse grains below 12% moisture and seal in triple-layer hermetic '
                     'bags to eliminate oxygen-dependent storage pests without chemical fumigants.'
@@ -325,7 +328,10 @@ class Command(BaseCommand):
             },
         ]
         for tip in tips_data:
-            FarmingTip.objects.get_or_create(title=tip['title'], defaults=tip)
+            tip_obj, created = FarmingTip.objects.get_or_create(title=tip['title'], defaults=tip)
+            if not created and tip_obj.image_url != tip['image_url']:
+                tip_obj.image_url = tip['image_url']
+                tip_obj.save(update_fields=['image_url'])
 
         today = date.today()
         updates_data = [
@@ -334,7 +340,7 @@ class Command(BaseCommand):
                 'tag': 'Innovation',
                 'source': 'AgriTech Robotics Bulletin',
                 'published_date': today - timedelta(days=3),
-                'image_url': 'https://images.unsplash.com/photo-1713952160156-bb59cac789a9?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1524486361537-8ad15938e1a3?auto=format&fit=crop&w=1200&q=80',
                 'is_urgent': False,
                 'summary': (
                     'Field trials across 400 hectares of paddy and maize confirm that terrain-following spray drones '
@@ -346,7 +352,7 @@ class Command(BaseCommand):
                 'tag': 'Climate Advisory',
                 'source': 'Regional Agro-Met Center',
                 'published_date': today - timedelta(days=7),
-                'image_url': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1787755930031-d360b0855bd4?auto=format&fit=crop&w=1200&q=80',
                 'is_urgent': True,
                 'summary': (
                     'Warm daytime anomalies increase topsoil evaporation. Farmers preparing Rabi wheat and chickpea plots '
@@ -358,7 +364,7 @@ class Command(BaseCommand):
                 'tag': 'Sustainability',
                 'source': 'Green Harvest Policy Digest',
                 'published_date': today - timedelta(days=14),
-                'image_url': 'https://plus.unsplash.com/premium_photo-1661963815989-35a225dda4e5?auto=format&fit=crop&w=1200&q=80',
+                'image_url': 'https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?auto=format&fit=crop&w=1200&q=80',
                 'is_urgent': False,
                 'summary': (
                     'New watershed grants cover solar pump controllers and drip manifolds for plots under 5 hectares, '
@@ -367,7 +373,10 @@ class Command(BaseCommand):
             },
         ]
         for upd in updates_data:
-            AgriUpdate.objects.get_or_create(title=upd['title'], defaults=upd)
+            upd_obj, created = AgriUpdate.objects.get_or_create(title=upd['title'], defaults=upd)
+            if not created and upd_obj.image_url != upd['image_url']:
+                upd_obj.image_url = upd['image_url']
+                upd_obj.save(update_fields=['image_url'])
 
         farmers_data = [
             {

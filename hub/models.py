@@ -10,13 +10,13 @@ from .validators import validate_profile_image
 
 
 DEFAULT_CROP_IMAGES = {
-    'Cereal': 'https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1200&q=80',
+    'Cereal': 'https://images.unsplash.com/photo-1786195919769-1fb550ecf9c5?auto=format&fit=crop&w=1200&q=80',
     'Pulse': 'https://images.unsplash.com/photo-1725972281307-bc3da61c7575?auto=format&fit=crop&w=1200&q=80',
-    'Oilseed': 'https://plus.unsplash.com/premium_photo-1661963815989-35a225dda4e5?auto=format&fit=crop&w=1200&q=80',
-    'Vegetable': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1200&q=80',
-    'Fruit': 'https://images.unsplash.com/photo-1725972281307-bc3da61c7575?auto=format&fit=crop&w=1200&q=80',
-    'Cash Crop': 'https://plus.unsplash.com/premium_photo-1661962692059-55d5a4319814?auto=format&fit=crop&w=1200&q=80',
-    'Spice': 'https://images.unsplash.com/photo-1709412443558-2a83ec415748?auto=format&fit=crop&w=1200&q=80',
+    'Oilseed': 'https://images.unsplash.com/photo-1779212508125-a00136b5eb28?auto=format&fit=crop&w=1200&q=80',
+    'Vegetable': 'https://images.unsplash.com/photo-1777144408333-f0b2ab20af35?auto=format&fit=crop&w=1200&q=80',
+    'Fruit': 'https://images.unsplash.com/photo-1504279577054-acfeccf8fc52?auto=format&fit=crop&w=1200&q=80',
+    'Cash Crop': 'https://images.unsplash.com/photo-1785326505413-95f833e95b33?auto=format&fit=crop&w=1200&q=80',
+    'Spice': 'https://images.unsplash.com/photo-1677148472698-52ddfc20a8a6?auto=format&fit=crop&w=1200&q=80',
 }
 
 

@@ -2,10 +2,12 @@ import json
 import re
 from decimal import Decimal, InvalidOperation
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.core.paginator import EmptyPage, PageNotAnInteger, Paginator
 from django.db.models import Q, Sum
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -13,8 +15,24 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .experiments_data import EXPERIMENTS
-from .forms import CropForm, FarmerLoginForm, FarmerSignupForm, FieldPlotForm
-from .models import AgriUpdate, Crop, FarmerRegistration, FarmingTip, FieldPlot
+from .forms import (
+    ContactForm,
+    CropForm,
+    FarmerLoginForm,
+    FarmerSignupForm,
+    FieldPlotForm,
+    UserProfileForm,
+)
+from .indian_agriculture_data import INDIAN_AGRICULTURE_TYPES
+from .models import (
+    AgriUpdate,
+    ContactMessage,
+    Crop,
+    FarmerRegistration,
+    FarmingTip,
+    FieldPlot,
+    UserProfile,
+)
 
 
 def home(request):
@@ -243,6 +261,7 @@ def exp4_django_templates(request):
         'crops': crops,
         'tips': tips,
         'updates': updates,
+        'indian_agriculture_types': INDIAN_AGRICULTURE_TYPES,
         'seasons': [choice[0] for choice in Crop.SEASON_CHOICES],
         'crop_types': [choice[0] for choice in Crop.CROP_TYPE_CHOICES],
         'tip_categories': [choice[0] for choice in FarmingTip.CATEGORY_CHOICES],
@@ -370,7 +389,7 @@ def signup_view(request):
     else:
         form = FarmerSignupForm()
 
-    return render(request, 'registration/dashboard.html', {'form': form})
+    return render(request, 'registration/signup.html', {'form': form})
 
 
 def login_view(request):
@@ -436,11 +455,196 @@ def dashboard_view(request):
     else:
         plot_form = FieldPlotForm()
 
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
     user_plots = FieldPlot.objects.select_related('crop').filter(Q(owner=request.user) | Q(owner__isnull=True))
     return render(request, 'hub/dashboard.html', {
+        'profile': profile,
         'plot_form': plot_form,
         'user_plots': user_plots,
         'crops_count': Crop.objects.count(),
         'tips': FarmingTip.objects.filter(is_active=True)[:2],
         'session_expiry': request.session.get_expiry_age(),
+    })
+
+
+# --- LAB 7: User Profile Image Management & Validation ---
+@login_required
+def profile_view(request):
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    old_avatar_name = profile.avatar.name if profile.avatar else None
+
+    if request.method == 'POST':
+        form = UserProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            uploaded_new_avatar = bool(request.FILES.get('avatar'))
+            cleared_avatar = form.cleaned_data.get('avatar') is False
+            if (uploaded_new_avatar or cleared_avatar) and old_avatar_name:
+                storage = profile.avatar.storage
+                if storage.exists(old_avatar_name):
+                    storage.delete(old_avatar_name)
+            updated_profile = form.save(commit=False)
+            if cleared_avatar:
+                updated_profile.avatar = None
+            updated_profile.save()
+            if uploaded_new_avatar:
+                messages.success(request, 'Your profile photo and details were validated and updated!')
+            elif cleared_avatar:
+                messages.info(request, 'Your custom profile photo was removed; default avatar restored.')
+            else:
+                messages.success(request, 'Profile details saved successfully.')
+            return redirect('profile')
+        messages.error(request, 'Could not update profile. Please check the image format, size, and field requirements.')
+    else:
+        form = UserProfileForm(instance=profile)
+
+    return render(request, 'hub/profile.html', {
+        'profile': profile,
+        'form': form,
+    })
+
+
+@login_required
+@require_POST
+def profile_remove_avatar(request):
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
+    if profile.avatar:
+        profile.delete_avatar_file()
+        profile.save()
+        messages.success(request, 'Profile image removed. Restored default botanical avatar.')
+    else:
+        messages.info(request, 'You are already using the default profile image.')
+    return redirect('profile')
+
+
+# --- LAB 8: Agricultural Records Explorer (Django Paginator) ---
+def records_explorer(request):
+    dataset = request.GET.get('dataset', 'crops').strip().lower()
+    if dataset not in {'crops', 'tips', 'farmers'}:
+        dataset = 'crops'
+
+    query = request.GET.get('q', '').strip()
+    season_filter = request.GET.get('season', '').strip()
+    category_filter = request.GET.get('category', '').strip()
+
+    allowed_per_page = [4, 6, 9, 12]
+    try:
+        per_page = int(request.GET.get('per_page', 6))
+        if per_page not in allowed_per_page:
+            per_page = 6
+    except (TypeError, ValueError):
+        per_page = 6
+
+    if dataset == 'tips':
+        qs = FarmingTip.objects.filter(is_active=True)
+        if query:
+            qs = qs.filter(Q(title__icontains=query) | Q(summary__icontains=query) | Q(category__icontains=query))
+        if category_filter:
+            qs = qs.filter(category=category_filter)
+    elif dataset == 'farmers':
+        qs = FarmerRegistration.objects.all()
+        if query:
+            qs = qs.filter(
+                Q(farmer_name__icontains=query)
+                | Q(location__icontains=query)
+                | Q(crop_type__icontains=query)
+            )
+    else:
+        qs = Crop.objects.all()
+        if query:
+            qs = qs.filter(
+                Q(name__icontains=query)
+                | Q(crop_type__icontains=query)
+                | Q(soil_type__icontains=query)
+                | Q(description__icontains=query)
+            )
+        if season_filter:
+            qs = qs.filter(season=season_filter)
+
+    paginator = Paginator(qs, per_page)
+    raw_page = request.GET.get('page', 1)
+    page_notice = None
+
+    try:
+        page_obj = paginator.page(raw_page)
+    except PageNotAnInteger:
+        page_obj = paginator.page(1)
+        if raw_page not in (None, ''):
+            page_notice = f'Invalid page value "{raw_page}" was handled safely — showing Page 1.'
+    except EmptyPage:
+        page_obj = paginator.page(paginator.num_pages)
+        page_notice = f'Requested page "{raw_page}" is out of range — showing the last available page ({paginator.num_pages}).'
+
+    # Preserve query parameters for pagination links
+    preserved_params = request.GET.copy()
+    preserved_params.pop('page', None)
+    base_query_string = preserved_params.urlencode()
+
+    return render(request, 'hub/records_explorer.html', {
+        'dataset': dataset,
+        'page_obj': page_obj,
+        'paginator': paginator,
+        'page_range': paginator.get_elided_page_range(number=page_obj.number, on_each_side=1, on_ends=1),
+        'per_page': per_page,
+        'allowed_per_page': allowed_per_page,
+        'query': query,
+        'season_filter': season_filter,
+        'category_filter': category_filter,
+        'seasons': [c[0] for c in Crop.SEASON_CHOICES],
+        'tip_categories': [c[0] for c in FarmingTip.CATEGORY_CHOICES],
+        'total_count': paginator.count,
+        'page_notice': page_notice,
+        'base_query_string': base_query_string,
+        'dataset_counts': {
+            'crops': Crop.objects.count(),
+            'tips': FarmingTip.objects.filter(is_active=True).count(),
+            'farmers': FarmerRegistration.objects.count(),
+        },
+    })
+
+
+# --- LAB 9 & 10: Platform Architecture, Deployment, Solutions, Resources, Contact ---
+def deployment_overview(request):
+    static_backend = settings.STORAGES.get('staticfiles', {}).get('BACKEND', 'django.contrib.staticfiles.storage.StaticFilesStorage')
+    return render(request, 'hub/deployment_overview.html', {
+        'debug_mode': settings.DEBUG,
+        'allowed_hosts': settings.ALLOWED_HOSTS,
+        'static_backend': static_backend,
+        'db_engine': settings.DATABASES['default']['ENGINE'].split('.')[-1],
+        'media_url': settings.MEDIA_URL,
+        'experiments': EXPERIMENTS,
+    })
+
+
+def solutions_hub(request):
+    return render(request, 'hub/solutions_hub.html', {
+        'experiments': EXPERIMENTS,
+        'crops_count': Crop.objects.count(),
+        'farmers_count': FarmerRegistration.objects.count(),
+        'plots_count': FieldPlot.objects.count(),
+    })
+
+
+def resources_hub(request):
+    return render(request, 'hub/resources_hub.html', {
+        'experiments': EXPERIMENTS,
+        'indian_count': len(INDIAN_AGRICULTURE_TYPES),
+        'crops_count': Crop.objects.count(),
+        'tips_count': FarmingTip.objects.filter(is_active=True).count(),
+    })
+
+
+def contact_view(request):
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            msg = form.save()
+            messages.success(request, f'Thank you, {msg.name}! Your agronomy inquiry has been received.')
+            return redirect('contact')
+        messages.error(request, 'Please complete all required contact fields accurately.')
+    else:
+        form = ContactForm()
+
+    return render(request, 'hub/contact.html', {
+        'form': form,
+        'recent_messages_count': ContactMessage.objects.count(),
     })

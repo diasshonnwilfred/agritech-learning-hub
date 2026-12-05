@@ -1,0 +1,23 @@
+<div class="col-12 col-md-6 col-lg-4 reveal-on-scroll">
+  <article class="india-ag-card d-flex flex-column">
+    <div class="ag-card-img-wrap">
+      <img
+        src="{{ practice.image }}"
+        alt="{{ practice.alt }}"
+        loading="lazy"
+        data-fallback="https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1000&q=80"
+      >
+      <span class="ag-exp-badge">{{ practice.number }} · {{ practice.badge }}</span>
+    </div>
+    <div class="p-4 d-flex flex-column flex-grow-1">
+      <h3 class="h5 fw-bold mb-2">{{ practice.number }}. {{ practice.name }}</h3>
+      <p class="small text-muted mb-3 flex-grow-1">{{ practice.description }}</p>
+
+      <div class="p-3 rounded-3 bg-white border small d-grid gap-1">
+        <div><strong class="text-success">Key Crops / Focus:</strong> {{ practice.crops }}</div>
+        <div><strong class="text-success">Conditions:</strong> {{ practice.climate }}</div>
+        <div><strong class="text-success">Example Regions:</strong> {{ practice.regions }}</div>
+      </div>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile &amp; Photo Management — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Workspace</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Profile &amp; Avatar</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-success">MEMBER PROFILE · IMAGE UPLOAD &amp; PILLOW VALIDATION</span>
+        <h1 class="display-6 fw-bold mt-1 mb-1">{{ user.get_full_name|default:user.username }}</h1>
+        <p class="opacity-90 mb-0">
+          Manage your profile photograph, location, and agronomy bio. Protected to your authenticated account (<code>{{ user.username }}</code>).
+        </p>
+      </div>
+      <a href="{% url 'dashboard' %}" class="btn btn-outline-botanical btn-sm">
+        <i class="bi bi-speedometer2 me-1"></i>Field Plot Workspace
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Current Profile Photo Card -->
+      <div class="col-lg-4">
+        <div class="ag-surface p-4 text-center h-100 d-flex flex-column justify-content-between">
+          <div>
+            <span class="ag-tag-pill mb-3">
+              {% if profile.avatar %}Custom Photo Active{% else %}Default Botanical Avatar{% endif %}
+            </span>
+            <div class="my-3">
+              <img
+                id="profileAvatarPreview"
+                src="{{ profile.get_avatar_url }}"
+                alt="{{ user.username }} profile image"
+                class="profile-avatar-frame mx-auto"
+              >
+            </div>
+            <h2 class="h5 fw-bold mb-1">{{ user.get_full_name|default:user.username }}</h2>
+            <p class="small text-muted mb-2">@{{ user.username }} · {{ user.email|default:"No email set" }}</p>
+            {% if profile.location %}
+              <p class="small mb-1"><i class="bi bi-geo-alt text-success me-1"></i>{{ profile.location }}</p>
+            {% endif %}
+            {% if profile.specialty %}
+              <p class="small text-muted mb-3"><i class="bi bi-flower1 text-success me-1"></i>{{ profile.specialty }}</p>
+            {% endif %}
+
+            <div id="avatarClientFeedback" class="d-none" role="status"></div>
+          </div>
+
+          <div class="pt-3 border-top">
+            {% if profile.avatar %}
+              <form method="post" action="{% url 'profile_remove_avatar' %}" data-loading-form>
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill w-100">
+                  <i class="bi bi-trash3 me-1"></i>Remove Current Photo
+                </button>
+              </form>
+            {% else %}
+              <p class="small text-muted mb-0">Upload a JPG, JPEG, or PNG image (max 2 MB) to personalize your profile.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Upload & Details Form -->
+      <div class="col-lg-8">
+        <div class="ag-surface p-4 p-md-5 h-100">
+          <h2 class="h4 fw-bold mb-2"><i class="bi bi-image text-success me-2"></i>Upload / Replace Profile Image &amp; Details</h2>
+          <p class="small text-muted mb-4">
+            Every uploaded file undergoes both client-side preview validation and strict server-side verification via Pillow (<code>JPG</code>, <code>JPEG</code>, <code>PNG</code>, non-empty, &le; 2 MB, valid image binary).
+          </p>
+
+          <form method="post" enctype="multipart/form-data" novalidate data-loading-form>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger rounded-4 small">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="mb-4">
+              <label for="{{ form.avatar.id_for_label }}" class="form-label fw-semibold">Profile Photograph (JPG / JPEG / PNG, max 2 MB)</label>
+              {{ form.avatar }}
+              {% if form.avatar.errors %}
+                <div class="alert alert-danger rounded-3 small mt-2 mb-0">{{ form.avatar.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="{{ form.location.id_for_label }}" class="form-label fw-semibold">Farm / Region Location</label>
+                {{ form.location }}
+                {% if form.location.errors %}<div class="text-danger small mt-1">{{ form.location.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.specialty.id_for_label }}" class="form-label fw-semibold">Agricultural Specialty</label>
+                {{ form.specialty }}
+                {% if form.specialty.errors %}<div class="text-danger small mt-1">{{ form.specialty.errors|join:", " }}</div>{% endif %}
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="{{ form.bio.id_for_label }}" class="form-label fw-semibold">Agronomy Bio</label>
+              {{ form.bio }}
+              {% if form.bio.errors %}<div class="text-danger small mt-1">{{ form.bio.errors|join:", " }}</div>{% endif %}
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button type="submit" id="saveProfileBtn" class="btn btn-botanical px-4">
+                <i class="bi bi-check2-circle me-2"></i>Save Profile &amp; Photo
+              </button>
+              <a href="{% url 'dashboard' %}" class="btn btn-outline-botanical px-4">Back to Workspace</a>
+            </div>
+          </form>
+
+          <div class="mt-4 p-3 rounded-4 bg-pale-band border small">
+            <strong>Validation Safeguards Active:</strong>
+            <span class="text-muted">Rejects invalid extensions (e.g. PDF, TXT, EXE), empty 0-byte files, oversized files &gt; 2 MB, and spoofed binary files verified with Pillow <code>Image.verify()</code>.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/profile_preview.js' %}"></script>
+{% endblock %}

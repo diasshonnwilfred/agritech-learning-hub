@@ -1,7 +1,12 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.text import slugify
+
+from .validators import validate_profile_image
 
 
 DEFAULT_CROP_IMAGES = {
@@ -183,3 +188,54 @@ class FieldPlot(models.Model):
 
     def __str__(self):
         return f'{self.plot_name} ({self.area_hectares} ha)'
+
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    avatar = models.ImageField(
+        upload_to='profile_images/',
+        blank=True,
+        null=True,
+        validators=[validate_profile_image],
+        help_text='Upload a JPG, JPEG, or PNG image up to 2 MB.',
+    )
+    bio = models.TextField(blank=True, max_length=400)
+    location = models.CharField(max_length=120, blank=True)
+    specialty = models.CharField(max_length=120, blank=True, help_text='e.g. Organic Horticulture, Precision Irrigation')
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def get_avatar_url(self):
+        if self.avatar and hasattr(self.avatar, 'url'):
+            return self.avatar.url
+        return static('images/default-avatar.svg')
+
+    def delete_avatar_file(self):
+        if self.avatar:
+            storage = self.avatar.storage
+            name = self.avatar.name
+            if name and storage.exists(name):
+                storage.delete(name)
+            self.avatar = None
+
+    def __str__(self):
+        return f'Profile: {self.user.username}'
+
+
+@receiver(post_save, sender=User)
+def ensure_user_profile(sender, instance, created, **kwargs):
+    if created:
+        UserProfile.objects.get_or_create(user=instance)
+
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=120)
+    email = models.EmailField()
+    subject = models.CharField(max_length=180)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'{self.subject} — {self.name}'

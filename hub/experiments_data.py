@@ -1,12 +1,12 @@
 EXPERIMENTS = [
     {
         'number': '01',
-        'short_title': 'HTML & CSS Webpage',
-        'title': 'Basic Webpage Using HTML5 & CSS3',
-        'subtitle': 'Semantic Agriculture Portal Without Frameworks',
+        'short_title': 'Digital Field Showcase',
+        'title': 'HTML5 & CSS3 Agricultural Showcase',
+        'subtitle': 'Semantic Web Foundations Without Frameworks',
         'description': (
             'A hand-crafted, framework-free agriculture webpage demonstrating semantic HTML5, '
-            'responsive CSS Grid & Flexbox layouts, hero imagery, photo gallery, info cards, and mobile media queries.'
+            'responsive CSS Grid & Flexbox layouts, hero imagery, photo gallery, and info cards.'
         ),
         'image': 'https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'exp1_html_css',
@@ -15,12 +15,12 @@ EXPERIMENTS = [
     },
     {
         'number': '02',
-        'short_title': 'JS Form Validation',
+        'short_title': 'Farmer Registration',
         'title': 'Interactive Farmer Registration & JS Validation',
-        'subtitle': 'Real-Time Client-Side Validation & Feedback',
+        'subtitle': 'Real-Time Client-Side Validation & Persistence',
         'description': (
             'Interactive Farmer Registration Form with custom JavaScript validation for required fields, '
-            'email syntax, phone digits, location, crop selection, and positive land area with instant feedback.'
+            'email syntax, phone digits, location, crop selection, and positive land area.'
         ),
         'image': 'https://images.unsplash.com/photo-1777377371993-734aaec2fe22?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'exp2_js_validation',
@@ -29,7 +29,7 @@ EXPERIMENTS = [
     },
     {
         'number': '03',
-        'short_title': 'Django Project & Admin',
+        'short_title': 'Site Administration',
         'title': 'Django Architecture & Site Administration',
         'subtitle': 'Models, Migrations & Customized Admin Portal',
         'description': (
@@ -43,21 +43,21 @@ EXPERIMENTS = [
     },
     {
         'number': '04',
-        'short_title': 'Dynamic Templates',
-        'title': 'Django Templates & Dynamic Agricultural Content',
-        'subtitle': 'Template Inheritance, Loops & Conditional Rendering',
+        'short_title': 'Agriculture Knowledge',
+        'title': 'Dynamic Templates & 12 Indian Agriculture Types',
+        'subtitle': 'Template Inheritance, Loops & Indian Farming Knowledge',
         'description': (
-            'Showcases base.html inheritance, child templates, dynamic context variables, {% for %} loops, '
-            'and {% if %} conditionals across crop directories, detail pages, farming tips, and updates.'
+            'Showcases base.html inheritance, loops, and conditionals across crop directories, farming tips, '
+            'seasonal updates, and the 12 Types of Agriculture Practiced in India.'
         ),
         'image': 'https://images.unsplash.com/photo-1709412443558-2a83ec415748?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'exp4_django_templates',
-        'tags': ['Django Templates', 'Inheritance', 'Dynamic Filters'],
+        'tags': ['Django Templates', 'Indian Agriculture', 'Dynamic Filters'],
         'icon': 'bi-braces',
     },
     {
         'number': '05',
-        'short_title': 'Django ORM CRUD',
+        'short_title': 'Crop Management',
         'title': 'Crop Management System (ORM CRUD)',
         'subtitle': 'Create, Read, Update & Delete with SQLite',
         'description': (
@@ -82,5 +82,61 @@ EXPERIMENTS = [
         'url_name': 'exp6_auth',
         'tags': ['Django Auth', 'Sessions', 'Access Control'],
         'icon': 'bi-person-lock',
+    },
+    {
+        'number': '07',
+        'short_title': 'Profile & Avatar Studio',
+        'title': 'User Profile Image Management & Validation',
+        'subtitle': 'Media Handling, Pillow Verification & Live Previews',
+        'description': (
+            'Authenticated user profile system supporting avatar upload, replacement, removal, default fallback, '
+            'JPG/PNG binary validation via Pillow, file size limits, and instant client-side previews.'
+        ),
+        'image': 'https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?auto=format&fit=crop&w=1200&q=80',
+        'url_name': 'profile',
+        'tags': ['ImageField', 'Pillow Validation', 'Media Root'],
+        'icon': 'bi-person-bounding-box',
+    },
+    {
+        'number': '08',
+        'short_title': 'Records Explorer',
+        'title': 'Agricultural Records Explorer (Django Paginator)',
+        'subtitle': 'Configurable Pagination & Filter Preservation',
+        'description': (
+            'Server-side Django Paginator explorer across Crops, Farming Tips, and Registered Farmers with '
+            'configurable page sizes, numbered pages, search preservation, and invalid-page handling.'
+        ),
+        'image': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1200&q=80',
+        'url_name': 'records_explorer',
+        'tags': ['Paginator', 'Query Params', 'Efficient SQL'],
+        'icon': 'bi-collection',
+    },
+    {
+        'number': '09',
+        'short_title': 'Production Readiness',
+        'title': 'Django Production Deployment & Security',
+        'subtitle': 'Environment Config, WhiteNoise & Hosting Readiness',
+        'description': (
+            'Production-ready settings using environment variables, WhiteNoise static asset compression, '
+            'Gunicorn Procfile, Render blueprint, requirements.txt, and deployment documentation.'
+        ),
+        'image': 'https://images.unsplash.com/photo-1646928998297-5fb2a10aca27?auto=format&fit=crop&w=1200&q=80',
+        'url_name': 'deployment_overview',
+        'tags': ['WhiteNoise', 'Gunicorn', 'Env Security'],
+        'icon': 'bi-cloud-check',
+    },
+    {
+        'number': '10',
+        'short_title': 'Full-Stack & Git',
+        'title': 'Integrated Full-Stack Platform & Git Workflow',
+        'subtitle': 'End-to-End Integration, Contact, CRUD & Version Control',
+        'description': (
+            'Unified full-stack platform combining Auth, Profiles, Pagination, CRUD, Indian Agriculture Knowledge, '
+            'Contact inquiries, automated testing, and structured main/dev Git branch workflow.'
+        ),
+        'image': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1200&q=80',
+        'url_name': 'solutions_hub',
+        'tags': ['Full-Stack', 'Git Workflow', 'End-to-End QA'],
+        'icon': 'bi-git',
     },
 ]

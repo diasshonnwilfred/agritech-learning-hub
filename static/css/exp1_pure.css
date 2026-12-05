@@ -1,18 +1,19 @@
 /* ==========================================================================
    EXPERIMENT 1: Pure Hand-Crafted HTML5 & CSS3 Agriculture Webpage
-   No CSS frameworks (No Bootstrap/Tailwind) — 100% pure CSS Grid & Flexbox
+   Light Botanical Palette — 100% Pure CSS Grid & Flexbox (No Frameworks)
    ========================================================================== */
 
 :root {
-  --exp1-forest: #1b4332;
-  --exp1-leaf: #40916c;
-  --exp1-bright: #52b788;
-  --exp1-brown: #5c4033;
-  --exp1-cream: #faf8f2;
-  --exp1-beige: #ede8da;
-  --exp1-yellow: #f4d35e;
-  --exp1-text: #1f2b24;
-  --exp1-muted: #55665c;
+  --exp1-sage: #a8c9a5;
+  --exp1-leaf: #7fbf83;
+  --exp1-mint: #ddf0df;
+  --exp1-pale: #eef6e9;
+  --exp1-ivory: #faf9f3;
+  --exp1-cream: #fffdf7;
+  --exp1-beige: #e9dfc9;
+  --exp1-terracotta: #c98e69;
+  --exp1-deep: #365b45;
+  --exp1-muted: #586e5f;
 }
 
 *,
@@ -28,10 +29,10 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: var(--exp1-cream);
-  color: var(--exp1-text);
-  line-height: 1.65;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--exp1-ivory);
+  color: #24392c;
+  line-height: 1.68;
 }
 
 img {
@@ -44,14 +45,14 @@ img {
   margin-inline: auto;
 }
 
-/* ---------- Pure CSS Navigation Bar ---------- */
+/* ---------- Pure CSS Light Botanical Navigation ---------- */
 .exp1-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(27, 67, 50, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 2px solid var(--exp1-yellow);
+  background: rgba(255, 253, 247, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(54, 91, 69, 0.16);
 }
 
 .exp1-nav {
@@ -68,17 +69,18 @@ img {
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
-  color: #fff;
+  color: var(--exp1-deep);
   font-weight: 700;
   font-size: 1.1rem;
 }
 
 .exp1-logo-badge {
-  background: var(--exp1-yellow);
-  color: var(--exp1-forest);
+  background: var(--exp1-mint);
+  color: var(--exp1-deep);
+  border: 1px solid var(--exp1-sage);
   font-size: 0.72rem;
   font-weight: 800;
-  padding: 0.25rem 0.55rem;
+  padding: 0.25rem 0.6rem;
   border-radius: 999px;
   letter-spacing: 0.05em;
 }
@@ -88,91 +90,87 @@ img {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 .exp1-nav-links a {
-  color: var(--exp1-cream);
+  color: var(--exp1-deep);
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
+  font-weight: 600;
+  font-size: 0.94rem;
   transition: color 0.25s ease;
 }
 
 .exp1-nav-links a:hover {
-  color: var(--exp1-yellow);
+  color: var(--exp1-terracotta);
 }
 
 .exp1-back-pill {
-  background: var(--exp1-yellow);
-  color: var(--exp1-forest) !important;
+  background: var(--exp1-sage);
+  color: var(--exp1-deep) !important;
   padding: 0.45rem 1rem;
   border-radius: 999px;
   font-weight: 700 !important;
 }
 
 .exp1-back-pill:hover {
-  background: #ffe075;
+  background: var(--exp1-leaf);
 }
 
-/* ---------- Hero Section ---------- */
+/* ---------- Light Botanical Hero Section ---------- */
 .exp1-hero {
   position: relative;
-  min-height: 74vh;
+  min-height: 68vh;
   display: flex;
   align-items: center;
-  color: #fff;
+  background: linear-gradient(135deg, var(--exp1-ivory) 0%, var(--exp1-pale) 50%, var(--exp1-mint) 100%);
+  border-bottom: 1px solid rgba(54, 91, 69, 0.14);
   overflow: hidden;
-  background: var(--exp1-forest);
+  padding: 3.5rem 0;
+}
+
+.exp1-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 2.5rem;
 }
 
 .exp1-hero-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
+  height: 390px;
   object-fit: cover;
-  opacity: 0.52;
-}
-
-.exp1-hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, rgba(15, 45, 32, 0.9) 0%, rgba(27, 67, 50, 0.65) 55%, rgba(92, 64, 51, 0.45) 100%);
-}
-
-.exp1-hero-content {
-  position: relative;
-  z-index: 2;
-  max-width: 720px;
-  padding: 4.5rem 0;
+  border-radius: 22px;
+  border: 6px solid var(--exp1-cream);
+  box-shadow: 0 18px 38px rgba(54, 91, 69, 0.14);
 }
 
 .exp1-eyebrow {
   display: inline-block;
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
-  background: rgba(244, 211, 94, 0.2);
-  border: 1px solid rgba(244, 211, 94, 0.5);
-  color: var(--exp1-yellow);
-  font-size: 0.8rem;
+  background: var(--exp1-mint);
+  border: 1px solid var(--exp1-sage);
+  color: var(--exp1-deep);
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
 
 .exp1-hero h1 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  color: var(--exp1-deep);
   line-height: 1.1;
   margin-bottom: 1rem;
 }
 
 .exp1-hero p {
-  font-size: 1.08rem;
-  color: rgba(250, 248, 242, 0.92);
-  margin-bottom: 1.75rem;
+  font-size: 1.04rem;
+  color: var(--exp1-muted);
+  margin-bottom: 1.65rem;
 }
 
 .exp1-btn-row {
@@ -184,39 +182,39 @@ img {
 .exp1-btn {
   display: inline-block;
   text-decoration: none;
-  padding: 0.78rem 1.5rem;
+  padding: 0.72rem 1.45rem;
   border-radius: 999px;
   font-weight: 700;
   transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .exp1-btn-primary {
-  background: var(--exp1-yellow);
-  color: var(--exp1-forest);
+  background: var(--exp1-deep);
+  color: var(--exp1-cream);
 }
 
 .exp1-btn-primary:hover {
-  background: #ffe075;
+  background: #2b4937;
   transform: translateY(-2px);
 }
 
 .exp1-btn-ghost {
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  color: #fff;
+  background: var(--exp1-cream);
+  border: 2px solid var(--exp1-sage);
+  color: var(--exp1-deep);
 }
 
 .exp1-btn-ghost:hover {
-  background: #fff;
-  color: var(--exp1-forest);
+  background: var(--exp1-mint);
 }
 
 /* ---------- Sections ---------- */
 .exp1-section {
-  padding: 4.25rem 0;
+  padding: 4rem 0;
 }
 
 .exp1-section-beige {
-  background: var(--exp1-beige);
+  background: var(--exp1-pale);
 }
 
 .exp1-section-head {
@@ -226,9 +224,9 @@ img {
 }
 
 .exp1-section-head h2 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-  color: var(--exp1-forest);
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+  color: var(--exp1-deep);
   margin-bottom: 0.6rem;
 }
 
@@ -247,8 +245,9 @@ img {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(27, 67, 50, 0.1);
+  background: var(--exp1-cream);
+  border: 1px solid rgba(54, 91, 69, 0.14);
+  box-shadow: 0 10px 24px rgba(54, 91, 69, 0.08);
   aspect-ratio: 4 / 3;
 }
 
@@ -260,26 +259,27 @@ img {
 }
 
 .exp1-gallery-item:hover img {
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
 .exp1-gallery-caption {
   position: absolute;
-  inset: auto 0 0 0;
-  padding: 1.25rem 1rem 0.9rem;
-  background: linear-gradient(to top, rgba(15, 45, 32, 0.92), transparent);
-  color: #fff;
+  inset: auto 10px 10px 10px;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.92);
+  color: var(--exp1-deep);
+  border: 1px solid rgba(54, 91, 69, 0.12);
 }
 
 .exp1-gallery-caption strong {
   display: block;
-  font-size: 1rem;
-  color: var(--exp1-yellow);
+  font-size: 0.96rem;
 }
 
 .exp1-gallery-caption span {
-  font-size: 0.85rem;
-  opacity: 0.92;
+  font-size: 0.82rem;
+  color: var(--exp1-muted);
 }
 
 /* ---------- Agricultural Info Cards ---------- */
@@ -290,33 +290,33 @@ img {
 }
 
 .exp1-info-card {
-  background: #fff;
-  border: 1px solid #d9d1bc;
+  background: var(--exp1-cream);
+  border: 1px solid rgba(54, 91, 69, 0.16);
   border-radius: 16px;
-  padding: 1.6rem 1.35rem;
-  box-shadow: 0 8px 22px rgba(27, 67, 50, 0.06);
+  padding: 1.55rem 1.35rem;
+  box-shadow: 0 8px 22px rgba(54, 91, 69, 0.06);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .exp1-info-card:hover {
   transform: translateY(-5px);
-  border-color: var(--exp1-bright);
+  border-color: var(--exp1-leaf);
 }
 
 .exp1-card-badge {
   display: inline-block;
-  background: #e5f4eb;
-  color: var(--exp1-forest);
-  font-size: 0.78rem;
+  background: var(--exp1-mint);
+  color: var(--exp1-deep);
+  font-size: 0.76rem;
   font-weight: 700;
-  padding: 0.3rem 0.7rem;
+  padding: 0.28rem 0.7rem;
   border-radius: 999px;
   margin-bottom: 0.85rem;
 }
 
 .exp1-info-card h3 {
-  font-family: 'Fraunces', Georgia, serif;
-  color: var(--exp1-forest);
+  font-family: 'DM Serif Display', Georgia, serif;
+  color: var(--exp1-deep);
   font-size: 1.2rem;
   margin-bottom: 0.55rem;
 }
@@ -328,10 +328,10 @@ img {
 
 /* ---------- Footer ---------- */
 .exp1-footer {
-  background: var(--exp1-forest);
-  color: rgba(250, 248, 242, 0.86);
-  padding: 2.75rem 0;
-  border-top: 4px solid var(--exp1-yellow);
+  background: var(--exp1-beige);
+  color: var(--exp1-deep);
+  padding: 2.5rem 0;
+  border-top: 3px solid var(--exp1-sage);
 }
 
 .exp1-footer-grid {
@@ -343,16 +343,17 @@ img {
 }
 
 .exp1-footer a {
-  color: var(--exp1-yellow);
+  color: var(--exp1-deep);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ---------- Responsive Media Queries ---------- */
 @media (max-width: 980px) {
-  .exp1-cards-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .exp1-hero-grid {
+    grid-template-columns: 1fr;
   }
+  .exp1-cards-grid,
   .exp1-gallery-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -369,3 +370,8 @@ img {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

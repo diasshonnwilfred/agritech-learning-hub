@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Experiment 04 — Dynamic Django Templates &amp; Crops | AgriTech Learning Hub{% endblock %}
+{% block title %}Agriculture Knowledge &amp; 12 Types of Indian Farming — AgriTech Learning Hub{% endblock %}
 
 {% block content %}
 <section class="ag-page-banner">
@@ -8,22 +8,57 @@
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-2">
         <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
-        <li class="breadcrumb-item"><a href="{% url 'experiments_index' %}">Lab Experiments</a></li>
-        <li class="breadcrumb-item active" aria-current="page">Experiment 04</li>
+        <li class="breadcrumb-item active" aria-current="page">Agriculture Knowledge</li>
       </ol>
     </nav>
-    <span class="font-mono-tag text-warning">EXPERIMENT 04 · DJANGO TEMPLATE INHERITANCE &amp; DYNAMIC RENDERING</span>
-    <h1 class="display-6 fw-bold mt-1 mb-2">Dynamic Crop Directory, Farming Tips &amp; Updates</h1>
-    <p class="opacity-90 mb-0" style="max-width: 720px;">
-      Rendered via <code>base.html</code> template inheritance, context variables, <code>{% templatetag openblock %} for {% templatetag closeblock %}</code> loops, <code>{% templatetag openblock %} if {% templatetag closeblock %}</code> conditional logic, and live query filtering.
+    <span class="font-mono-tag text-success">DYNAMIC DJANGO TEMPLATES · INDIAN AGRICULTURE &amp; AGRONOMY</span>
+    <h1 class="display-5 fw-bold mt-1 mb-2">Agriculture Knowledge &amp; Diverse Farming Systems</h1>
+    <p class="opacity-90 mb-0" style="max-width: 740px;">
+      Explore 12 agricultural practices across India alongside dynamic crop profiles, seasonal farming tips, and agronomy updates rendered with Django template inheritance, loops, and conditionals.
     </p>
   </div>
 </section>
 
-<!-- Filter Bar (Demonstrating conditional active states & query params) -->
-<section class="py-4 bg-beige-soft border-bottom">
+<!-- Quick Section Jump Pills -->
+<section class="py-3 bg-white border-bottom">
+  <div class="container d-flex flex-wrap gap-2 align-items-center justify-content-between">
+    <div class="d-flex flex-wrap gap-2">
+      <a href="#indian-agriculture" class="btn btn-botanical btn-sm"><i class="bi bi-globe-central-south-asia me-1"></i>12 Indian Agriculture Types</a>
+      <a href="#crop-directory" class="btn btn-outline-botanical btn-sm"><i class="bi bi-flower1 me-1"></i>Crop Directory ({{ crops.count }})</a>
+      <a href="#tips" class="btn btn-outline-botanical btn-sm"><i class="bi bi-lightbulb me-1"></i>Farming Tips</a>
+      <a href="#updates" class="btn btn-outline-botanical btn-sm"><i class="bi bi-newspaper me-1"></i>Updates</a>
+    </div>
+    <a href="{% url 'records_explorer' %}" class="small fw-bold text-success text-decoration-none">Open Paginated Explorer &rarr;</a>
+  </div>
+</section>
+
+<!-- NEW FEATURE: 12 Types of Agriculture Practiced in India -->
+<section id="indian-agriculture" class="py-5 bg-pale-band border-bottom">
+  <div class="container py-2">
+    <div class="text-center mx-auto mb-5 reveal-on-scroll" style="max-width: 780px;">
+      <span class="section-eyebrow"><i class="bi bi-compass"></i> 12 Types of Agriculture Practiced in India</span>
+      <h2 class="display-5 fw-bold mb-3">Explore the Diverse Farming Practices of India</h2>
+      <p class="text-muted mb-3">
+        India's agricultural landscape is shaped by diverse climates, soils, traditions, and farming systems. Explore twelve important agricultural practices that contribute to the country's food production and rural economy.
+      </p>
+      <div class="d-inline-block px-3 py-2 rounded-pill bg-white border small text-muted">
+        <i class="bi bi-info-circle text-success me-1"></i>
+        Note: These agricultural systems describe distinct farming practices and are complementary, not mutually exclusive classifications.
+      </div>
+    </div>
+
+    <div class="row g-4">
+      {% for practice in indian_agriculture_types %}
+        {% include 'hub/partials/_indian_agriculture_card.html' with practice=practice %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Dynamic Filter Bar for Crops -->
+<section id="crop-directory" class="py-4 bg-white border-bottom">
   <div class="container">
-    <form method="get" action="{% url 'exp4_django_templates' %}" class="row g-3 align-items-end">
+    <form method="get" action="{% url 'exp4_django_templates' %}#crop-directory" class="row g-3 align-items-end">
       <div class="col-md-4">
         <label class="form-label small fw-bold mb-1">Filter by Season</label>
         <select name="season" class="form-select">
@@ -43,9 +78,9 @@
         </select>
       </div>
       <div class="col-md-4 d-flex gap-2">
-        <button type="submit" class="btn btn-forest flex-grow-1"><i class="bi bi-funnel me-1"></i>Apply Dynamic Filter</button>
+        <button type="submit" class="btn btn-botanical flex-grow-1"><i class="bi bi-funnel me-1"></i>Apply Dynamic Filter</button>
         {% if selected_season or selected_type or selected_category %}
-          <a href="{% url 'exp4_django_templates' %}" class="btn btn-outline-secondary rounded-pill">Reset</a>
+          <a href="{% url 'exp4_django_templates' %}#crop-directory" class="btn btn-outline-botanical">Reset</a>
         {% endif %}
       </div>
     </form>
@@ -69,9 +104,12 @@
           </small>
         {% endif %}
       </div>
-      <a href="{% url 'exp5_crop_create' %}" class="btn btn-sun btn-sm">
-        <i class="bi bi-plus-circle me-1"></i>Add Crop in Lab 05
-      </a>
+      <div class="d-flex gap-2">
+        <a href="{% url 'records_explorer' %}" class="btn btn-outline-botanical btn-sm">Paginated Table</a>
+        <a href="{% url 'exp5_crop_create' %}" class="btn btn-sage btn-sm">
+          <i class="bi bi-plus-circle me-1"></i>Add New Crop
+        </a>
+      </div>
     </div>
 
     <div class="row g-4 mb-5">
@@ -79,25 +117,25 @@
         <div class="col-md-6 col-lg-4">
           <article class="ag-card d-flex flex-column">
             <div class="ag-card-img-wrap">
-              <img src="{{ crop.image_url }}" alt="{{ crop.name }}">
+              <img src="{{ crop.image_url }}" alt="{{ crop.name }}" loading="lazy" data-fallback="https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1000&q=80">
               <span class="ag-exp-badge">{{ crop.season }}</span>
             </div>
             <div class="p-4 d-flex flex-column flex-grow-1">
               <div class="d-flex justify-content-between align-items-center mb-2">
                 <span class="ag-tag-pill">{{ crop.crop_type }}</span>
                 {% if crop.is_featured %}
-                  <span class="ag-tag-pill ag-tag-sun"><i class="bi bi-star-fill me-1"></i>Featured</span>
+                  <span class="ag-tag-pill ag-tag-beige"><i class="bi bi-star-fill me-1"></i>Featured</span>
                 {% else %}
                   <span class="small text-muted">{{ crop.soil_type }}</span>
                 {% endif %}
               </div>
               <h3 class="h5 fw-bold mb-2">{{ crop.name }}</h3>
-              <p class="small text-muted flex-grow-1 mb-3">{{ crop.description|truncatewords:24 }}</p>
-              <div class="p-2 px-3 rounded-3 bg-beige-soft small mb-3 d-flex justify-content-between">
+              <p class="small text-muted flex-grow-1 mb-3">{{ crop.description|truncatewords:22 }}</p>
+              <div class="p-2 px-3 rounded-3 bg-pale-band border small mb-3 d-flex justify-content-between">
                 <span><strong>Soil:</strong> {{ crop.soil_type }}</span>
                 <span><strong>Yield:</strong> {{ crop.expected_yield }}</span>
               </div>
-              <a href="{{ crop.get_absolute_url }}" class="btn btn-forest w-100">
+              <a href="{{ crop.get_absolute_url }}" class="btn btn-botanical w-100">
                 View Crop Details <i class="bi bi-arrow-right ms-1"></i>
               </a>
             </div>
@@ -109,7 +147,7 @@
             <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
             <h3 class="h5 fw-bold">No Crops Match This Filter</h3>
             <p class="text-muted mb-3">Try resetting the season/type filters to view all cataloged crops.</p>
-            <a href="{% url 'exp4_django_templates' %}" class="btn btn-forest">Show All Crops</a>
+            <a href="{% url 'exp4_django_templates' %}#crop-directory" class="btn btn-botanical">Show All Crops</a>
           </div>
         </div>
       {% endfor %}
@@ -118,11 +156,11 @@
     <!-- Farming Tips Section -->
     <div id="tips" class="pt-4 mb-5">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
-        <h2 class="h3 fw-bold mb-0"><i class="bi bi-lightbulb text-warning me-2"></i>Dynamic Farming Tips</h2>
+        <h2 class="h3 fw-bold mb-0"><i class="bi bi-lightbulb text-success me-2"></i>Dynamic Farming Tips</h2>
         <div class="d-flex flex-wrap gap-1">
-          <a href="{% url 'exp4_django_templates' %}#tips" class="btn btn-sm {% if not selected_category %}btn-forest{% else %}btn-outline-forest{% endif %}">All</a>
+          <a href="{% url 'exp4_django_templates' %}#tips" class="btn btn-sm {% if not selected_category %}btn-botanical{% else %}btn-outline-botanical{% endif %}">All</a>
           {% for cat in tip_categories %}
-            <a href="?category={{ cat|urlencode }}#tips" class="btn btn-sm {% if selected_category == cat %}btn-forest{% else %}btn-outline-forest{% endif %}">{{ cat }}</a>
+            <a href="?category={{ cat|urlencode }}#tips" class="btn btn-sm {% if selected_category == cat %}btn-botanical{% else %}btn-outline-botanical{% endif %}">{{ cat }}</a>
           {% endfor %}
         </div>
       </div>
@@ -132,15 +170,15 @@
           <div class="col-md-6">
             <div class="ag-card p-4 d-flex flex-column flex-sm-row gap-3 align-items-start">
               {% if tip.image_url %}
-                <img src="{{ tip.image_url }}" alt="{{ tip.title }}" class="rounded-3 flex-shrink-0" style="width: 110px; height: 110px; object-fit: cover;">
+                <img src="{{ tip.image_url }}" alt="{{ tip.title }}" loading="lazy" class="rounded-3 flex-shrink-0" style="width: 110px; height: 110px; object-fit: cover;">
               {% endif %}
               <div>
                 <div class="d-flex flex-wrap gap-2 mb-2">
                   <span class="ag-tag-pill">{{ tip.category }}</span>
                   {% if tip.priority == 'Essential' %}
-                    <span class="ag-tag-pill ag-tag-sun">Essential</span>
+                    <span class="ag-tag-pill ag-tag-beige">Essential</span>
                   {% elif tip.priority == 'Advanced' %}
-                    <span class="ag-tag-pill ag-tag-earth">Advanced</span>
+                    <span class="ag-tag-pill ag-tag-terracotta">Advanced</span>
                   {% else %}
                     <span class="ag-tag-pill">{{ tip.priority }}</span>
                   {% endif %}
@@ -170,7 +208,7 @@
             <article class="ag-card d-flex flex-column">
               {% if upd.image_url %}
                 <div class="ag-card-img-wrap" style="height: 170px;">
-                  <img src="{{ upd.image_url }}" alt="{{ upd.title }}">
+                  <img src="{{ upd.image_url }}" alt="{{ upd.title }}" loading="lazy">
                   <span class="ag-exp-badge">{{ upd.tag }}</span>
                 </div>
               {% endif %}
@@ -180,7 +218,7 @@
                   <span>{{ upd.published_date|date:"M d, Y" }}</span>
                 </div>
                 {% if upd.is_urgent %}
-                  <span class="badge text-bg-warning align-self-start mb-2">Climate Advisory</span>
+                  <span class="ag-tag-pill ag-tag-terracotta align-self-start mb-2">Climate Advisory</span>
                 {% endif %}
                 <h3 class="h6 fw-bold mb-2">{{ upd.title }}</h3>
                 <p class="small text-muted mb-0 flex-grow-1">{{ upd.summary }}</p>
@@ -193,4 +231,3 @@
   </div>
 </section>
 {% endblock %}
-

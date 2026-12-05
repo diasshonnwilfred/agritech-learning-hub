@@ -3,69 +3,44 @@
 {% block title %}AgriTech Learning Hub — Growing Knowledge, Cultivating Innovation{% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
+<!-- Light Botanical Hero Section -->
 <section class="ag-hero">
-  <img
-    src="https://plus.unsplash.com/premium_photo-1661963815989-35a225dda4e5?auto=format&fit=crop&w=1800&q=80"
-    alt="Lush green agricultural crop rows illuminated by golden sunset light"
-    class="ag-hero-bg"
-  >
-  <div class="ag-hero-overlay"></div>
-
-  <div class="container">
+  <div class="container position-relative">
     <div class="row align-items-center g-5">
-      <div class="col-lg-7">
+      <div class="col-lg-6">
         <span class="ag-hero-pill mb-3">
-          <i class="bi bi-stars"></i> Smart Agriculture &amp; Full-Stack Lab Platform
+          <i class="bi bi-flower1"></i> Smart &amp; Sustainable Agriculture Platform
         </span>
         <h1 class="mb-3">AgriTech Learning Hub</h1>
         <p class="ag-hero-tagline mb-3">Growing Knowledge, Cultivating Innovation</p>
-        <p class="lead text-light opacity-90 mb-4" style="max-width: 610px;">
-          Bridging modern agronomy and precision software engineering. Explore real-world sustainable farming insights alongside six interactive, database-backed web development laboratory experiments.
+        <p class="lead text-muted mb-4">
+          Explore diverse farming traditions across India alongside modern digital agriculture tools — from crop lifecycle management and paginated agronomic records to precision farmer registration and telemetry workspaces.
         </p>
         <div class="d-flex flex-wrap gap-3">
-          <a href="#labs-overview" class="btn btn-sun btn-lg">
-            <i class="bi bi-compass me-2"></i>Explore Labs
+          <a href="{% url 'exp4_django_templates' %}#indian-agriculture" class="btn btn-botanical btn-lg">
+            <i class="bi bi-compass me-2"></i>Explore Indian Agriculture
           </a>
-          <a href="{% url 'about' %}" class="btn btn-outline-cream btn-lg">
-            <i class="bi bi-tree me-2"></i>Discover Agriculture
+          <a href="{% url 'solutions_hub' %}" class="btn btn-sage btn-lg">
+            <i class="bi bi-grid-1x2 me-2"></i>Agriculture Solutions
           </a>
         </div>
       </div>
 
-      <div class="col-lg-5">
-        <div class="ag-hero-glass-card">
-          <div class="d-flex align-items-center justify-content-between mb-3">
-            <span class="font-mono-tag text-warning"><i class="bi bi-broadcast me-1"></i> LIVE AGRITECH TELEMETRY</span>
-            <span class="badge bg-success-subtle text-success-emphasis rounded-pill">6 Labs Active</span>
-          </div>
-          <div class="row g-3">
-            <div class="col-6">
-              <div class="p-3 rounded-4 bg-dark bg-opacity-25 border border-light border-opacity-10">
-                <div class="small text-warning fw-semibold">Precision Watering</div>
-                <div class="fs-4 fw-bold text-white">38% Saved</div>
-                <div class="small opacity-75">Drip &amp; soil probes</div>
+      <div class="col-lg-6">
+        <div class="ag-hero-visual-frame">
+          <img
+            src="https://images.unsplash.com/photo-1709412443558-2a83ec415748?auto=format&fit=crop&w=1500&q=80"
+            alt="Vibrant green Indian agricultural fields framed by trees and hills"
+          >
+          <div class="ag-hero-floating-card">
+            <div class="row g-2 align-items-center">
+              <div class="col-7">
+                <div class="font-mono-tag text-success fw-bold">INDIAN AGRITECH INSIGHTS</div>
+                <div class="fw-bold text-dark">12 Agricultural Practices &amp; {{ stats.crops_count }} Crops</div>
+                <div class="small text-muted">Live SQLite catalog · Paginated explorer · Full CRUD</div>
               </div>
-            </div>
-            <div class="col-6">
-              <div class="p-3 rounded-4 bg-dark bg-opacity-25 border border-light border-opacity-10">
-                <div class="small text-warning fw-semibold">Crop Catalog</div>
-                <div class="fs-4 fw-bold text-white">{{ stats.crops_count }} Varieties</div>
-                <div class="small opacity-75">Managed via Django ORM</div>
-              </div>
-            </div>
-            <div class="col-12">
-              <div class="p-3 rounded-4 bg-dark bg-opacity-25 border border-light border-opacity-10 d-flex align-items-center gap-3">
-                <img
-                  src="https://images.unsplash.com/photo-1713952160156-bb59cac789a9?auto=format&fit=crop&w=400&q=80"
-                  alt="Agricultural drone over green crop rows"
-                  class="rounded-3 flex-shrink-0"
-                  style="width: 72px; height: 56px; object-fit: cover;"
-                >
-                <div>
-                  <div class="fw-semibold text-white">Drone &amp; Sensor Agronomy</div>
-                  <div class="small opacity-75">Explore CRUD, Auth, Dynamic Templates &amp; JS Validation live.</div>
-                </div>
+              <div class="col-5 text-end">
+                <a href="{% url 'records_explorer' %}" class="btn btn-botanical btn-sm">Open Explorer &rarr;</a>
               </div>
             </div>
           </div>
@@ -83,7 +58,7 @@
         <div class="ag-stat-card">
           <div class="d-flex justify-content-between align-items-start mb-3">
             <span class="ag-stat-icon"><i class="bi bi-flower1"></i></span>
-            <span class="ag-tag-pill">SQLite ORM</span>
+            <span class="ag-tag-pill">Crop Catalog</span>
           </div>
           <div class="ag-stat-number" data-counter="{{ stats.crops_count }}" data-suffix="+">0</div>
           <div class="text-muted small fw-semibold mt-1">Cataloged Crop Varieties</div>
@@ -93,7 +68,7 @@
         <div class="ag-stat-card">
           <div class="d-flex justify-content-between align-items-start mb-3">
             <span class="ag-stat-icon"><i class="bi bi-people-fill"></i></span>
-            <span class="ag-tag-pill ag-tag-sun">Exp 02 Live</span>
+            <span class="ag-tag-pill ag-tag-beige">Community</span>
           </div>
           <div class="ag-stat-number" data-counter="{{ stats.farmers_count }}" data-suffix="+">0</div>
           <div class="text-muted small fw-semibold mt-1">Registered Farmers</div>
@@ -102,51 +77,54 @@
       <div class="col-6 col-lg-3 reveal-on-scroll">
         <div class="ag-stat-card">
           <div class="d-flex justify-content-between align-items-start mb-3">
-            <span class="ag-stat-icon"><i class="bi bi-map-fill"></i></span>
-            <span class="ag-tag-pill">Telemetry</span>
+            <span class="ag-stat-icon"><i class="bi bi-globe-central-south-asia"></i></span>
+            <span class="ag-tag-pill">India Focus</span>
           </div>
-          <div class="ag-stat-number" data-counter="{{ stats.hectares_monitored }}" data-suffix=" ha">0</div>
-          <div class="text-muted small fw-semibold mt-1">Hectares Monitored</div>
+          <div class="ag-stat-number" data-counter="12" data-suffix=" Types">0</div>
+          <div class="text-muted small fw-semibold mt-1">Indian Farming Practices</div>
         </div>
       </div>
       <div class="col-6 col-lg-3 reveal-on-scroll">
         <div class="ag-stat-card">
           <div class="d-flex justify-content-between align-items-start mb-3">
-            <span class="ag-stat-icon"><i class="bi bi-terminal-fill"></i></span>
-            <span class="ag-tag-pill ag-tag-earth">Full-Stack</span>
+            <span class="ag-stat-icon"><i class="bi bi-map-fill"></i></span>
+            <span class="ag-tag-pill ag-tag-terracotta">Telemetry</span>
           </div>
-          <div class="ag-stat-number" data-counter="6" data-suffix=" Labs">0</div>
-          <div class="text-muted small fw-semibold mt-1">Interactive Lab Modules</div>
+          <div class="ag-stat-number" data-counter="{{ stats.hectares_monitored }}" data-suffix=" ha">0</div>
+          <div class="text-muted small fw-semibold mt-1">Hectares Monitored</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Introduction to Agricultural Technology -->
-<section class="py-5 my-3">
+<!-- Indian Agriculture Spotlight -->
+<section class="py-5 my-2">
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6 reveal-on-scroll">
         <div class="row g-3">
           <div class="col-7">
             <img
-              src="https://images.unsplash.com/photo-1527847263472-aa5338d178b8?auto=format&fit=crop&w=900&q=80"
-              alt="Modern green agricultural tractor operating in a cultivated field"
+              src="https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?auto=format&fit=crop&w=900&q=80"
+              alt="Rolling tea plantation slopes in India"
+              loading="lazy"
               class="img-fluid rounded-4 shadow-sm w-100"
               style="height: 310px; object-fit: cover;"
             >
           </div>
           <div class="col-5 d-grid gap-3">
             <img
-              src="https://images.unsplash.com/photo-1692369584496-3216a88f94c1?auto=format&fit=crop&w=700&q=80"
-              alt="Center pivot irrigation rig watering farmland"
+              src="https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=700&q=80"
+              alt="Stepped hillside terrace agriculture"
+              loading="lazy"
               class="img-fluid rounded-4 shadow-sm w-100"
               style="height: 147px; object-fit: cover;"
             >
             <img
-              src="https://images.unsplash.com/photo-1646928998297-5fb2a10aca27?auto=format&fit=crop&w=700&q=80"
-              alt="Aerial view of terraced rice paddies"
+              src="https://images.unsplash.com/photo-1792394212138-6404b2ab6a39?auto=format&fit=crop&w=700&q=80"
+              alt="Mixed farming livestock and green pasture"
+              loading="lazy"
               class="img-fluid rounded-4 shadow-sm w-100"
               style="height: 147px; object-fit: cover;"
             >
@@ -155,75 +133,107 @@
       </div>
 
       <div class="col-lg-6 reveal-on-scroll">
-        <span class="section-eyebrow"><i class="bi bi-cpu"></i> Precision &amp; Sustainability</span>
-        <h2 class="display-6 fw-bold mb-3">Where Rooted Agronomy Meets Digital Intelligence</h2>
+        <span class="section-eyebrow"><i class="bi bi-compass"></i> Agriculture Knowledge</span>
+        <h2 class="display-6 fw-bold mb-3">Discover 12 Diverse Farming Practices Across India</h2>
         <p class="text-muted mb-4">
-          Modern agriculture feeds the planet while protecting soil biodiversity and freshwater reserves. From IoT moisture sensors and multispectral drones to structured crop databases, digital platforms turn raw field observations into timely harvests.
+          From Assam tea estates and Himalayan terrace cultivation to Rajasthan dryland millets and circular rice-fish integrated systems, India's agriculture reflects extraordinary ecological diversity.
         </p>
         <div class="row g-3 mb-4">
           <div class="col-sm-6">
-            <div class="p-3 rounded-4 bg-beige-soft h-100">
-              <h6 class="fw-bold mb-1"><i class="bi bi-droplet-half text-success me-2"></i>Smart Irrigation</h6>
-              <p class="small text-muted mb-0">Root-zone moisture tracking reduces runoff and cuts water usage.</p>
+            <div class="p-3 rounded-4 bg-pale-band border h-100">
+              <h3 class="h6 fw-bold mb-1"><i class="bi bi-droplet-half text-success me-2"></i>Climate-Adapted Systems</h3>
+              <p class="small text-muted mb-0">Explore Dryland, Terrace, Shifting, Intensive, and Organic practices.</p>
             </div>
           </div>
           <div class="col-sm-6">
-            <div class="p-3 rounded-4 bg-beige-soft h-100">
-              <h6 class="fw-bold mb-1"><i class="bi bi-bar-chart-line text-success me-2"></i>Crop Data Systems</h6>
-              <p class="small text-muted mb-0">Track yield forecasts, soil types, and seasonal rotations in SQLite.</p>
+            <div class="p-3 rounded-4 bg-pale-band border h-100">
+              <h3 class="h6 fw-bold mb-1"><i class="bi bi-database-check text-success me-2"></i>Digital Agronomy</h3>
+              <p class="small text-muted mb-0">Pair traditional wisdom with live ORM crop records and pagination.</p>
             </div>
           </div>
         </div>
-        <a href="{% url 'about' %}" class="btn btn-forest">
-          Read Our Agritech Story <i class="bi bi-arrow-right ms-1"></i>
-        </a>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'exp4_django_templates' %}#indian-agriculture" class="btn btn-botanical">
+            View All 12 Indian Practices <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="{% url 'about' %}" class="btn btn-outline-botanical">About Our Mission</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Six Laboratory Experiments Showcase -->
-<section id="labs-overview" class="py-5 bg-beige-soft">
+<!-- Cohesive Platform Solutions Grid (Uniting Platform Features Naturally) -->
+<section class="py-5 bg-pale-band border-top border-bottom">
   <div class="container py-2">
     <div class="text-center mx-auto mb-5 reveal-on-scroll" style="max-width: 700px;">
-      <span class="section-eyebrow"><i class="bi bi-flask"></i> Interactive Full-Stack Curriculum</span>
-      <h2 class="display-5 fw-bold mb-3">Six Laboratory Experiments</h2>
+      <span class="section-eyebrow"><i class="bi bi-grid-1x2"></i> Integrated Platform Modules</span>
+      <h2 class="display-5 fw-bold mb-3">Everything Growers &amp; Learners Need</h2>
       <p class="text-muted">
-        Every card launches a working, hands-on agricultural module — from pure HTML5/CSS3 layouts and JavaScript validation to Django Admin, dynamic templates, full ORM CRUD, and user authentication.
+        Every capability works together in one cohesive botanical platform — backed by Django ORM, SQLite, Pillow media validation, and clean server-side pagination.
       </p>
     </div>
 
     <div class="row g-4">
-      {% for exp in experiments %}
-        <div class="col-md-6 col-lg-4 reveal-on-scroll">
-          <article class="ag-card d-flex flex-column">
-            <div class="ag-card-img-wrap">
-              <img src="{{ exp.image }}" alt="{{ exp.title }}">
-              <span class="ag-exp-badge">LAB {{ exp.number }}</span>
-            </div>
-            <div class="p-4 d-flex flex-column flex-grow-1">
-              <div class="d-flex flex-wrap gap-1 mb-2">
-                {% for tag in exp.tags %}
-                  <span class="ag-tag-pill">{{ tag }}</span>
-                {% endfor %}
-              </div>
-              <h3 class="h5 fw-bold mb-2">
-                <i class="bi {{ exp.icon }} text-success me-1"></i> {{ exp.title }}
-              </h3>
-              <p class="small text-muted flex-grow-1 mb-3">{{ exp.description }}</p>
-              <a href="{% url exp.url_name %}" class="btn btn-forest w-100">
-                Explore Experiment <i class="bi bi-arrow-right-short ms-1"></i>
-              </a>
-            </div>
-          </article>
-        </div>
-      {% endfor %}
+      <div class="col-md-6 col-lg-4 reveal-on-scroll">
+        <article class="ag-card p-4 d-flex flex-column">
+          <span class="ag-stat-icon mb-3"><i class="bi bi-flower1"></i></span>
+          <h3 class="h5 fw-bold">Crop Management System</h3>
+          <p class="small text-muted flex-grow-1">Create, browse, filter, update, and safely delete crop varieties with soil type, season, and expected yield telemetry.</p>
+          <a href="{% url 'exp5_crop_list' %}" class="btn btn-sage btn-sm align-self-start">Manage Crops &rarr;</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal-on-scroll">
+        <article class="ag-card p-4 d-flex flex-column">
+          <span class="ag-stat-icon mb-3"><i class="bi bi-collection"></i></span>
+          <h3 class="h5 fw-bold">Paginated Records Explorer</h3>
+          <p class="small text-muted flex-grow-1">Explore crops, farming tips, and farmer registrations using efficient server-side pagination with preserved search filters.</p>
+          <a href="{% url 'records_explorer' %}" class="btn btn-sage btn-sm align-self-start">Explore Records &rarr;</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal-on-scroll">
+        <article class="ag-card p-4 d-flex flex-column">
+          <span class="ag-stat-icon mb-3"><i class="bi bi-person-vcard"></i></span>
+          <h3 class="h5 fw-bold">Farmer Registration Portal</h3>
+          <p class="small text-muted flex-grow-1">Interactive JavaScript-validated onboarding form capturing farm location, primary crop, and acreage into SQLite.</p>
+          <a href="{% url 'exp2_js_validation' %}" class="btn btn-sage btn-sm align-self-start">Register Farmer &rarr;</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal-on-scroll">
+        <article class="ag-card p-4 d-flex flex-column">
+          <span class="ag-stat-icon mb-3"><i class="bi bi-person-bounding-box"></i></span>
+          <h3 class="h5 fw-bold">Member Profiles &amp; Workspace</h3>
+          <p class="small text-muted flex-grow-1">Authenticated accounts with JPG/PNG profile image upload &amp; Pillow validation, live previews, and personal field plot tracking.</p>
+          <a href="{% url 'profile' %}" class="btn btn-sage btn-sm align-self-start">Open Profile &rarr;</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal-on-scroll">
+        <article class="ag-card p-4 d-flex flex-column">
+          <span class="ag-stat-icon mb-3"><i class="bi bi-journal-richtext"></i></span>
+          <h3 class="h5 fw-bold">Indian Agriculture Knowledge</h3>
+          <p class="small text-muted flex-grow-1">Dynamic Django template guide covering 12 types of agriculture practiced across India, seasonal tips, and advisories.</p>
+          <a href="{% url 'exp4_django_templates' %}" class="btn btn-sage btn-sm align-self-start">Read Knowledge Hub &rarr;</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal-on-scroll">
+        <article class="ag-card p-4 d-flex flex-column">
+          <span class="ag-stat-icon mb-3"><i class="bi bi-cloud-check"></i></span>
+          <h3 class="h5 fw-bold">Production &amp; Admin Ready</h3>
+          <p class="small text-muted flex-grow-1">Customized Django Site Administration, environment-driven security settings, WhiteNoise static compression, and Git workflow.</p>
+          <a href="{% url 'resources_hub' %}" class="btn btn-sage btn-sm align-self-start">View Resources &rarr;</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- Featured Crops & Agricultural Updates -->
-<section class="py-5 my-3">
+<!-- Featured Crops & Agronomy Updates -->
+<section class="py-5 my-2">
   <div class="container">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
       <div>
@@ -231,8 +241,8 @@
         <h2 class="display-6 fw-bold mb-0">Featured Crops &amp; Agronomy Updates</h2>
       </div>
       <div class="d-flex gap-2">
-        <a href="{% url 'exp4_django_templates' %}" class="btn btn-outline-forest btn-sm">All Crops &amp; Tips</a>
-        <a href="{% url 'exp5_crop_list' %}" class="btn btn-forest btn-sm">Manage Crops (CRUD)</a>
+        <a href="{% url 'records_explorer' %}" class="btn btn-outline-botanical btn-sm">Paginated Explorer</a>
+        <a href="{% url 'exp5_crop_list' %}" class="btn btn-botanical btn-sm">Manage Crops</a>
       </div>
     </div>
 
@@ -240,8 +250,8 @@
       {% for crop in featured_crops %}
         <div class="col-sm-6 col-lg-3 reveal-on-scroll">
           <div class="ag-card d-flex flex-column">
-            <div class="ag-card-img-wrap" style="height: 175px;">
-              <img src="{{ crop.image_url }}" alt="{{ crop.name }}">
+            <div class="ag-card-img-wrap" style="height: 180px;">
+              <img src="{{ crop.image_url }}" alt="{{ crop.name }}" loading="lazy" data-fallback="https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1000&q=80">
               <span class="ag-exp-badge">{{ crop.season }}</span>
             </div>
             <div class="p-3 d-flex flex-column flex-grow-1">
@@ -249,7 +259,7 @@
                 <span class="ag-tag-pill">{{ crop.crop_type }}</span>
                 <small class="text-muted">{{ crop.soil_type }}</small>
               </div>
-              <h4 class="h6 fw-bold mt-1 mb-1">{{ crop.name }}</h4>
+              <h3 class="h6 fw-bold mt-1 mb-1">{{ crop.name }}</h3>
               <p class="small text-muted mb-3 flex-grow-1">{{ crop.description|truncatewords:15 }}</p>
               <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                 <span class="small fw-semibold text-success">{{ crop.expected_yield }}</span>
@@ -266,17 +276,17 @@
       <div class="col-lg-6 reveal-on-scroll">
         <div class="ag-surface p-4 h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="h5 fw-bold mb-0"><i class="bi bi-lightbulb text-warning me-2"></i>Practical Farming Tips</h4>
+            <h3 class="h5 fw-bold mb-0"><i class="bi bi-lightbulb text-success me-2"></i>Practical Farming Tips</h3>
             <a href="{% url 'exp4_django_templates' %}#tips" class="small fw-semibold text-success text-decoration-none">View all &rarr;</a>
           </div>
           <div class="d-grid gap-3">
             {% for tip in latest_tips %}
-              <div class="p-3 rounded-4 bg-beige-soft">
+              <div class="p-3 rounded-4 bg-pale-band border">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <span class="ag-tag-pill">{{ tip.category }}</span>
                   <span class="small fw-semibold text-success">{{ tip.impact_metric }}</span>
                 </div>
-                <h5 class="h6 fw-bold mb-1">{{ tip.title }}</h5>
+                <h4 class="h6 fw-bold mb-1">{{ tip.title }}</h4>
                 <p class="small text-muted mb-0">{{ tip.summary|truncatewords:22 }}</p>
               </div>
             {% endfor %}
@@ -287,17 +297,17 @@
       <div class="col-lg-6 reveal-on-scroll">
         <div class="ag-surface p-4 h-100">
           <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="h5 fw-bold mb-0"><i class="bi bi-newspaper text-success me-2"></i>Agricultural Updates</h4>
+            <h3 class="h5 fw-bold mb-0"><i class="bi bi-newspaper text-success me-2"></i>Agricultural Updates</h3>
             <a href="{% url 'exp4_django_templates' %}#updates" class="small fw-semibold text-success text-decoration-none">Read more &rarr;</a>
           </div>
           <div class="d-grid gap-3">
             {% for upd in latest_updates %}
               <div class="p-3 rounded-4 border bg-white">
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                  <span class="ag-tag-pill {% if upd.is_urgent %}ag-tag-sun{% endif %}">{{ upd.tag }}</span>
+                  <span class="ag-tag-pill {% if upd.is_urgent %}ag-tag-terracotta{% endif %}">{{ upd.tag }}</span>
                   <small class="text-muted">{{ upd.published_date|date:"M d, Y" }}</small>
                 </div>
-                <h5 class="h6 fw-bold mb-1">{{ upd.title }}</h5>
+                <h4 class="h6 fw-bold mb-1">{{ upd.title }}</h4>
                 <p class="small text-muted mb-0">{{ upd.summary|truncatewords:22 }}</p>
               </div>
             {% endfor %}
@@ -308,4 +318,3 @@
   </div>
 </section>
 {% endblock %}
-

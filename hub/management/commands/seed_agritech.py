@@ -4,7 +4,7 @@ from decimal import Decimal
 from django.contrib.auth.models import User
 from django.core.management.base import BaseCommand
 
-from hub.models import AgriUpdate, Crop, FarmerRegistration, FarmingTip, FieldPlot
+from hub.models import AgriUpdate, Crop, FarmerRegistration, FarmingTip, FieldPlot, UserProfile
 
 
 class Command(BaseCommand):
@@ -36,6 +36,23 @@ class Command(BaseCommand):
         if created:
             demo_user.set_password('Harvest@2026')
             demo_user.save()
+
+        UserProfile.objects.get_or_create(
+            user=admin_user,
+            defaults={
+                'location': 'Bengaluru, Karnataka',
+                'specialty': 'Platform Agronomy & Smart Telemetry',
+                'bio': 'Lead agricultural systems administrator managing crop catalogs and field datasets.',
+            },
+        )
+        UserProfile.objects.get_or_create(
+            user=demo_user,
+            defaults={
+                'location': 'Anand, Gujarat',
+                'specialty': 'Drip Irrigation & Crop Rotation',
+                'bio': 'Progressive farmer testing soil moisture sensors and legume-cereal crop rotations.',
+            },
+        )
 
         crops_data = [
             {
@@ -128,6 +145,96 @@ class Command(BaseCommand):
                 ),
                 'is_featured': False,
             },
+            {
+                'name': 'Pearl Millet (Bajra HHB-67)',
+                'crop_type': 'Cereal',
+                'season': 'Kharif',
+                'soil_type': 'Sandy Loam',
+                'expected_yield': '2.9 tons/hectare',
+                'water_requirement': 'Low (250–400 mm)',
+                'ideal_temp': '26°C – 36°C',
+                'image_url': 'https://images.unsplash.com/photo-1632666243899-817d6d7dfb0f?auto=format&fit=crop&w=1400&q=80',
+                'description': (
+                    'Climate-resilient dryland millet cultivated across semi-arid belts of Rajasthan and Gujarat '
+                    'with minimal irrigation and high iron-zinc nutritional density.'
+                ),
+                'is_featured': False,
+            },
+            {
+                'name': 'Rabi Sorghum (Jowar Maldandi)',
+                'crop_type': 'Cereal',
+                'season': 'Rabi',
+                'soil_type': 'Black Clay',
+                'expected_yield': '2.5 tons/hectare',
+                'water_requirement': 'Low (320–450 mm)',
+                'ideal_temp': '20°C – 30°C',
+                'image_url': 'https://images.unsplash.com/photo-1714469914199-14ab69eae5f3?auto=format&fit=crop&w=1400&q=80',
+                'description': (
+                    'Drought-hardy post-monsoon grain and fodder crop thriving on residual moisture in Deccan '
+                    'black soils with contour bund moisture conservation.'
+                ),
+                'is_featured': False,
+            },
+            {
+                'name': 'Highland Tea (Assam & Munnar)',
+                'crop_type': 'Cash Crop',
+                'season': 'Perennial',
+                'soil_type': 'Laterite',
+                'expected_yield': '2.2 tons/hectare (Made Tea)',
+                'water_requirement': 'High (1,500–2,500 mm)',
+                'ideal_temp': '18°C – 28°C',
+                'image_url': 'https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?auto=format&fit=crop&w=1400&q=80',
+                'description': (
+                    'Perennial plantation crop flourishing on well-drained acidic hill slopes with shade-tree '
+                    'agroforestry and selective two-leaf-and-a-bud plucking.'
+                ),
+                'is_featured': False,
+            },
+            {
+                'name': 'Yellow Mustard (Pusa Mustard-30)',
+                'crop_type': 'Oilseed',
+                'season': 'Rabi',
+                'soil_type': 'Sandy Loam',
+                'expected_yield': '2.1 tons/hectare',
+                'water_requirement': 'Low-Moderate (300–400 mm)',
+                'ideal_temp': '12°C – 25°C',
+                'image_url': 'https://plus.unsplash.com/premium_photo-1661963815989-35a225dda4e5?auto=format&fit=crop&w=1400&q=80',
+                'description': (
+                    'Low-erucic winter oilseed well suited for extensive cultivation and honeybee pollination synergy '
+                    'across northern Indian plains.'
+                ),
+                'is_featured': False,
+            },
+            {
+                'name': 'Summer Green Gram (Moong)',
+                'crop_type': 'Pulse',
+                'season': 'Zaid',
+                'soil_type': 'Alluvial',
+                'expected_yield': '1.4 tons/hectare',
+                'water_requirement': 'Low (250–350 mm)',
+                'ideal_temp': '25°C – 35°C',
+                'image_url': 'https://images.unsplash.com/photo-1758158286655-f0d93d86e174?auto=format&fit=crop&w=1400&q=80',
+                'description': (
+                    'Short-duration 65-day catch crop grown between wheat harvest and rice transplanting to boost '
+                    'farmer income and restore soil organic nitrogen.'
+                ),
+                'is_featured': False,
+            },
+            {
+                'name': 'Terrace Ginger & Cardamom',
+                'crop_type': 'Spice',
+                'season': 'Kharif',
+                'soil_type': 'Red Loam',
+                'expected_yield': '16 tons/hectare (Fresh Rhizome)',
+                'water_requirement': 'Moderate-High (1,200 mm)',
+                'ideal_temp': '18°C – 27°C',
+                'image_url': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1400&q=80',
+                'description': (
+                    'High-value organic spice cultivated on mulched Himalayan and Meghalaya terraces with natural '
+                    'leaf-litter compost and hillside drainage.'
+                ),
+                'is_featured': False,
+            },
         ]
 
         created_crops = []
@@ -181,6 +288,39 @@ class Command(BaseCommand):
                 'summary': (
                     'Deploy solar pheromone traps and beneficial ladybird habitats along field perimeters to monitor '
                     'pest thresholds before applying targeted neem-based bio-controls.'
+                ),
+            },
+            {
+                'title': 'Biochar & Vermicompost Soil Carbon Enrichment',
+                'category': 'Organic Farming',
+                'priority': 'Essential',
+                'impact_metric': 'Improves water holding by 22%',
+                'image_url': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1200&q=80',
+                'summary': (
+                    'Blend farmyard vermicompost with agricultural residue biochar prior to sowing to boost '
+                    'cation exchange capacity and nourish beneficial rhizosphere microbes.'
+                ),
+            },
+            {
+                'title': 'Contour Bunding for Dryland Rainwater Harvesting',
+                'category': 'Irrigation',
+                'priority': 'Seasonal',
+                'impact_metric': 'Captures 45% more monsoon runoff',
+                'image_url': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1200&q=80',
+                'summary': (
+                    'Construct vegetated earthen contour bunds along gentle slopes in semi-arid regions to slow '
+                    'runoff and recharge root-zone moisture for millets and pulses.'
+                ),
+            },
+            {
+                'title': 'Hermetic Grain Storage Against Post-Harvest Loss',
+                'category': 'Harvest & Storage',
+                'priority': 'Essential',
+                'impact_metric': 'Cuts weevil & mold loss below 1%',
+                'image_url': 'https://images.unsplash.com/photo-1632666243899-817d6d7dfb0f?auto=format&fit=crop&w=1200&q=80',
+                'summary': (
+                    'Dry harvested cereal and pulse grains below 12% moisture and seal in triple-layer hermetic '
+                    'bags to eliminate oxygen-dependent storage pests without chemical fumigants.'
                 ),
             },
         ]
@@ -253,6 +393,30 @@ class Command(BaseCommand):
                 'location': 'Fresno, California',
                 'crop_type': 'Maize / Corn',
                 'land_area': Decimal('28.00'),
+            },
+            {
+                'farmer_name': 'Lakshmi Narayanan',
+                'email': 'lakshmi.n@kaveridelta.org',
+                'phone': '+91 94432 88109',
+                'location': 'Thanjavur, Tamil Nadu',
+                'crop_type': 'Rice',
+                'land_area': Decimal('4.75'),
+            },
+            {
+                'farmer_name': 'Bikramjit Bora',
+                'email': 'bikram.bora@assamtea.in',
+                'phone': '+91 98640 22319',
+                'location': 'Jorhat, Assam',
+                'crop_type': 'Orchard & Fruit',
+                'land_area': Decimal('11.50'),
+            },
+            {
+                'farmer_name': 'Suman Rathore',
+                'email': 'suman.rathore@drylandcoop.in',
+                'phone': '+91 97821 33405',
+                'location': 'Jodhpur, Rajasthan',
+                'crop_type': 'Pulses & Legumes',
+                'land_area': Decimal('9.80'),
             },
         ]
         for f in farmers_data:

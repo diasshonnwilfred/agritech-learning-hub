@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Default Farmer Avatar">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DDF0DF"/>
+      <stop offset="100%" stop-color="#EEF6E9"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="100" fill="url(#bg)"/>
+  <circle cx="100" cy="78" r="34" fill="#A8C9A5" stroke="#365B45" stroke-width="4"/>
+  <path d="M40 172c6-34 30-52 60-52s54 18 60 52" fill="#A8C9A5" stroke="#365B45" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 32c14 0 24 10 24 22-14 0-24-10-24-22z" fill="#7FBF83" stroke="#365B45" stroke-width="3"/>
+</svg>

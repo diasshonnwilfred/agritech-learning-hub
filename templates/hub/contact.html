@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Agronomy Team — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Contact</li>
+      </ol>
+    </nav>
+    <span class="font-mono-tag text-success">COMMUNITY &amp; AGRONOMY DESK</span>
+    <h1 class="display-5 fw-bold mt-1 mb-2">Contact AgriTech Learning Hub</h1>
+    <p class="opacity-90 mb-0" style="max-width: 680px;">
+      Have a question about crop rotation, soil management, farmer onboarding, or platform features? Send a message directly to our database-backed agronomy desk.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="ag-surface p-4 p-md-5">
+          <h2 class="h4 fw-bold mb-3"><i class="bi bi-envelope-paper text-success me-2"></i>Send an Inquiry</h2>
+          <form method="post" novalidate data-loading-form>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold small">Your Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-md-6">
+                <label for="{{ form.email.id_for_label }}" class="form-label fw-semibold small">Email Address</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.subject.id_for_label }}" class="form-label fw-semibold small">Subject</label>
+                {{ form.subject }}
+                {% if form.subject.errors %}<div class="text-danger small mt-1">{{ form.subject.errors|join:", " }}</div>{% endif %}
+              </div>
+              <div class="col-12">
+                <label for="{{ form.message.id_for_label }}" class="form-label fw-semibold small">Message</label>
+                {{ form.message }}
+                {% if form.message.errors %}<div class="text-danger small mt-1">{{ form.message.errors|join:", " }}</div>{% endif %}
+              </div>
+            </div>
+            <button type="submit" class="btn btn-botanical mt-4 px-4">
+              <i class="bi bi-send me-2"></i>Submit Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-5 d-grid gap-4 align-content-start">
+        <div class="ag-surface p-4">
+          <h3 class="h5 fw-bold mb-3">Quick Connect</h3>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><i class="bi bi-geo-alt text-success me-2"></i>AgriTech Innovation Campus, Green Valley</li>
+            <li><i class="bi bi-envelope text-success me-2"></i>agronomy@agritechhub.org</li>
+            <li><i class="bi bi-chat-dots text-success me-2"></i>{{ recent_messages_count }} community message(s) logged in SQLite</li>
+          </ul>
+        </div>
+        <div class="ag-card overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1777377371993-734aaec2fe22?auto=format&fit=crop&w=900&q=80"
+            alt="Farmers working together in agricultural field"
+            loading="lazy"
+            class="w-100"
+            style="height: 220px; object-fit: cover;"
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

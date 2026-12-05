@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Resources &amp; Technical Modules — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Resources</li>
+      </ol>
+    </nav>
+    <span class="font-mono-tag text-success">GUIDES, KNOWLEDGE &amp; ARCHITECTURE</span>
+    <h1 class="display-5 fw-bold mt-1 mb-2">Agronomy Resources &amp; Platform Guides</h1>
+    <p class="opacity-90 mb-0" style="max-width: 720px;">
+      Quick access to our {{ indian_count }} Indian agricultural system profiles, {{ crops_count }} crop guides, {{ tips_count }} farming tips, deployment documentation, and all ten interactive engineering modules.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="ag-surface p-4 h-100">
+          <span class="ag-tag-pill mb-2">Educational Guide</span>
+          <h2 class="h5 fw-bold">12 Types of Indian Agriculture</h2>
+          <p class="small text-muted">Explore Subsistence, Commercial, Plantation, Intensive, Extensive, Mixed, Crop Rotation, Shifting, Terrace, Dryland, Organic, and Integrated farming.</p>
+          <a href="{% url 'exp4_django_templates' %}#indian-agriculture" class="btn btn-botanical btn-sm">Explore Practices &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="ag-surface p-4 h-100">
+          <span class="ag-tag-pill mb-2">Production &amp; Git</span>
+          <h2 class="h5 fw-bold">Deployment &amp; Security Readiness</h2>
+          <p class="small text-muted">Review environment variable configuration, WhiteNoise static asset compression, Render/PythonAnywhere setup, and security checks.</p>
+          <a href="{% url 'deployment_overview' %}" class="btn btn-botanical btn-sm">View Architecture &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="ag-surface p-4 h-100">
+          <span class="ag-tag-pill mb-2">Pure HTML &amp; CSS</span>
+          <h2 class="h5 fw-bold">Botanical Field Gallery Showcase</h2>
+          <p class="small text-muted">Inspect our standalone semantic HTML5 and pure CSS3 Grid/Flexbox agriculture showcase page built without CSS frameworks.</p>
+          <a href="{% url 'exp1_html_css' %}" class="btn btn-botanical btn-sm">Open Showcase &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-end mb-3">
+      <div>
+        <span class="section-eyebrow"><i class="bi bi-layers"></i> Complete Module Directory</span>
+        <h2 class="h3 fw-bold mb-0">All 10 Platform Engineering Modules</h2>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      {% for exp in experiments %}
+        <div class="col-md-6">
+          <div class="ag-card p-3 d-flex justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <span class="ag-stat-icon flex-shrink-0"><i class="bi {{ exp.icon }}"></i></span>
+              <div>
+                <div class="font-mono-tag text-success">MODULE {{ exp.number }} · {{ exp.short_title }}</div>
+                <h3 class="h6 fw-bold mb-0">{{ exp.title }}</h3>
+                <p class="small text-muted mb-0">{{ exp.subtitle }}</p>
+              </div>
+            </div>
+            <a href="{% url exp.url_name %}" class="btn btn-sage btn-sm flex-shrink-0">Open &rarr;</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -2,7 +2,8 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
-from .models import Crop, FieldPlot
+from .models import ContactMessage, Crop, FieldPlot, UserProfile
+from .validators import validate_profile_image
 
 
 class CropForm(forms.ModelForm):
@@ -135,5 +136,54 @@ class FieldPlotForm(forms.ModelForm):
             'irrigation_method': forms.Select(attrs={'class': 'form-select'}),
             'soil_moisture_pct': forms.NumberInput(attrs={'class': 'form-control', 'min': '0', 'max': '100'}),
             'status': forms.Select(attrs={'class': 'form-select'}),
+        }
+
+
+class UserProfileForm(forms.ModelForm):
+    avatar = forms.ImageField(
+        required=False,
+        validators=[validate_profile_image],
+        widget=forms.ClearableFileInput(attrs={
+            'class': 'form-control',
+            'accept': '.jpg,.jpeg,.png,image/jpeg,image/png',
+        }),
+        help_text='Accepted formats: JPG, JPEG, PNG (max 2 MB).',
+    )
+
+    class Meta:
+        model = UserProfile
+        fields = ['avatar', 'location', 'specialty', 'bio']
+        widgets = {
+            'location': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'e.g. Nashik, Maharashtra',
+            }),
+            'specialty': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'e.g. Organic Farming & Drip Irrigation',
+            }),
+            'bio': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 3,
+                'placeholder': 'Tell the community about your farm, crops, or research focus...',
+            }),
+        }
+
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get('avatar')
+        if avatar:
+            validate_profile_image(avatar)
+        return avatar
+
+
+class ContactForm(forms.ModelForm):
+    class Meta:
+        model = ContactMessage
+        fields = ['name', 'email', 'subject', 'message']
+        widgets = {
+            'name': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Your full name'}),
+            'email': forms.EmailInput(attrs={'class': 'form-control', 'placeholder': 'you@example.org'}),
+            'subject': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'How can our agronomy team help?'}),
+            'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 4, 'placeholder': 'Write your inquiry or feedback...'}),
         }
 

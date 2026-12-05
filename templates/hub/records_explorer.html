@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+
+{% block title %}Agricultural Records Explorer (Pagination) — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'solutions_hub' %}">Agriculture Solutions</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Records Explorer</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-success">EFFICIENT BACKEND PAGINATION · DJANGO PAGINATOR</span>
+        <h1 class="display-6 fw-bold mt-1 mb-1">Agricultural Records Explorer</h1>
+        <p class="opacity-90 mb-0" style="max-width: 700px;">
+          Browse crops, practical farming tips, and registered farmers with configurable page sizes, preserved search &amp; filter parameters, and graceful invalid/out-of-range page handling.
+        </p>
+      </div>
+      <span class="ag-tag-pill fs-6 px-3 py-2">
+        Total Matching Records: <strong>{{ total_count }}</strong>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    {% if page_notice %}
+      <div class="alert alert-warning rounded-4 shadow-sm mb-4" role="status">
+        <i class="bi bi-exclamation-circle-fill me-2"></i>{{ page_notice }}
+      </div>
+    {% endif %}
+
+    <!-- Dataset Tabs -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="?dataset=crops&per_page={{ per_page }}" class="btn {% if dataset == 'crops' %}btn-botanical{% else %}btn-outline-botanical{% endif %}">
+        <i class="bi bi-flower1 me-1"></i>Crops ({{ dataset_counts.crops }})
+      </a>
+      <a href="?dataset=tips&per_page={{ per_page }}" class="btn {% if dataset == 'tips' %}btn-botanical{% else %}btn-outline-botanical{% endif %}">
+        <i class="bi bi-lightbulb me-1"></i>Farming Tips ({{ dataset_counts.tips }})
+      </a>
+      <a href="?dataset=farmers&per_page={{ per_page }}" class="btn {% if dataset == 'farmers' %}btn-botanical{% else %}btn-outline-botanical{% endif %}">
+        <i class="bi bi-people me-1"></i>Registered Farmers ({{ dataset_counts.farmers }})
+      </a>
+    </div>
+
+    <!-- Search, Filter & Per-Page Bar -->
+    <div class="ag-surface p-4 mb-4">
+      <form method="get" action="{% url 'records_explorer' %}" class="row g-3 align-items-end">
+        <input type="hidden" name="dataset" value="{{ dataset }}">
+
+        <div class="col-md-4">
+          <label class="form-label small fw-bold mb-1">Search Keyword</label>
+          <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search current dataset...">
+        </div>
+
+        {% if dataset == 'crops' %}
+          <div class="col-md-3">
+            <label class="form-label small fw-bold mb-1">Season Filter</label>
+            <select name="season" class="form-select">
+              <option value="">All Seasons</option>
+              {% for s in seasons %}
+                <option value="{{ s }}" {% if season_filter == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% elif dataset == 'tips' %}
+          <div class="col-md-3">
+            <label class="form-label small fw-bold mb-1">Tip Category</label>
+            <select name="category" class="form-select">
+              <option value="">All Categories</option>
+              {% for cat in tip_categories %}
+                <option value="{{ cat }}" {% if category_filter == cat %}selected{% endif %}>{{ cat }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% else %}
+          <div class="col-md-3">
+            <div class="small text-muted pb-2">Filtering farmer name, location &amp; crop</div>
+          </div>
+        {% endif %}
+
+        <div class="col-md-2">
+          <label class="form-label small fw-bold mb-1">Per Page</label>
+          <select name="per_page" class="form-select">
+            {% for size in allowed_per_page %}
+              <option value="{{ size }}" {% if per_page == size %}selected{% endif %}>{{ size }} / page</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-3 d-flex gap-2">
+          <button type="submit" class="btn btn-botanical flex-grow-1"><i class="bi bi-funnel me-1"></i>Apply</button>
+          <a href="{% url 'records_explorer' %}?dataset={{ dataset }}" class="btn btn-outline-botanical">Reset</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Range Summary -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 small text-muted">
+      <span>
+        {% if total_count > 0 %}
+          Showing <strong>{{ page_obj.start_index }}–{{ page_obj.end_index }}</strong> of <strong>{{ total_count }}</strong> records
+          (Page <strong>{{ page_obj.number }}</strong> of <strong>{{ paginator.num_pages }}</strong>)
+        {% else %}
+          0 matching records found.
+        {% endif %}
+      </span>
+      <span class="font-mono-tag">SQL slice via Django Paginator</span>
+    </div>
+
+    <!-- Paginated Results -->
+    {% if dataset == 'crops' %}
+      <div class="row g-4 mb-4">
+        {% for crop in page_obj %}
+          <div class="col-md-6 col-lg-4">
+            <article class="ag-card d-flex flex-column">
+              <div class="ag-card-img-wrap" style="height: 185px;">
+                <img src="{{ crop.image_url }}" alt="{{ crop.name }}" loading="lazy" data-fallback="https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1000&q=80">
+                <span class="ag-exp-badge">{{ crop.season }}</span>
+              </div>
+              <div class="p-4 d-flex flex-column flex-grow-1">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="ag-tag-pill">{{ crop.crop_type }}</span>
+                  <small class="text-muted">{{ crop.soil_type }}</small>
+                </div>
+                <h2 class="h5 fw-bold mb-1">{{ crop.name }}</h2>
+                <p class="small text-muted flex-grow-1 mb-3">{{ crop.description|truncatewords:18 }}</p>
+                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                  <span class="small fw-semibold text-success">{{ crop.expected_yield }}</span>
+                  <a href="{{ crop.get_absolute_url }}" class="btn btn-sage btn-sm">Inspect &rarr;</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        {% empty %}
+          <div class="col-12">
+            <div class="ag-surface p-5 text-center text-muted">No crop records matched your filter criteria.</div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% elif dataset == 'tips' %}
+      <div class="row g-4 mb-4">
+        {% for tip in page_obj %}
+          <div class="col-md-6">
+            <div class="ag-card p-4 d-flex gap-3 align-items-start">
+              {% if tip.image_url %}
+                <img src="{{ tip.image_url }}" alt="{{ tip.title }}" loading="lazy" class="rounded-3 flex-shrink-0" style="width: 96px; height: 96px; object-fit: cover;">
+              {% endif %}
+              <div>
+                <div class="d-flex gap-2 mb-2">
+                  <span class="ag-tag-pill">{{ tip.category }}</span>
+                  <span class="ag-tag-pill ag-tag-beige">{{ tip.priority }}</span>
+                </div>
+                <h2 class="h6 fw-bold mb-1">{{ tip.title }}</h2>
+                <p class="small text-muted mb-2">{{ tip.summary }}</p>
+                {% if tip.impact_metric %}
+                  <div class="small fw-semibold text-success">{{ tip.impact_metric }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12">
+            <div class="ag-surface p-5 text-center text-muted">No farming tips matched your filter criteria.</div>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <div class="ag-surface overflow-hidden mb-4">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Farmer Name</th>
+                <th>Location</th>
+                <th>Primary Crop</th>
+                <th>Land Area</th>
+                <th>Email</th>
+                <th>Registered</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for farmer in page_obj %}
+                <tr>
+                  <td class="fw-bold">{{ farmer.farmer_name }}</td>
+                  <td>{{ farmer.location }}</td>
+                  <td><span class="ag-tag-pill">{{ farmer.crop_type }}</span></td>
+                  <td class="fw-semibold text-success">{{ farmer.land_area }} ac</td>
+                  <td class="small text-muted">{{ farmer.email }}</td>
+                  <td class="small text-muted">{{ farmer.registered_at|date:"M d, Y" }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td colspan="6" class="text-center py-5 text-muted">No farmer registrations matched your search.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+
+    <!-- Botanical Pagination Controls -->
+    {% if paginator.num_pages > 1 %}
+      <nav aria-label="Records pagination" class="d-flex justify-content-center mt-4">
+        <ul class="pagination ag-pagination flex-wrap justify-content-center mb-0">
+          {% if page_obj.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?{% if base_query_string %}{{ base_query_string }}&{% endif %}page=1" aria-label="First">&laquo; First</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="?{% if base_query_string %}{{ base_query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">&laquo; First</span></li>
+            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+          {% endif %}
+
+          {% for num in page_range %}
+            {% if num == paginator.ELLIPSIS %}
+              <li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+            {% elif num == page_obj.number %}
+              <li class="page-item active" aria-current="page"><span class="page-link">{{ num }}</span></li>
+            {% else %}
+              <li class="page-item">
+                <a class="page-link" href="?{% if base_query_string %}{{ base_query_string }}&{% endif %}page={{ num }}">{{ num }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+
+          {% if page_obj.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?{% if base_query_string %}{{ base_query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+            </li>
+            <li class="page-item">
+              <a class="page-link" href="?{% if base_query_string %}{{ base_query_string }}&{% endif %}page={{ paginator.num_pages }}" aria-label="Last">Last &raquo;</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">Next</span></li>
+            <li class="page-item disabled"><span class="page-link">Last &raquo;</span></li>
+          {% endif %}
+        </ul>
+      </nav>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

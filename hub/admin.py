@@ -1,5 +1,13 @@
 from django.contrib import admin
-from .models import AgriUpdate, Crop, FarmerRegistration, FarmingTip, FieldPlot
+from .models import (
+    AgriUpdate,
+    ContactMessage,
+    Crop,
+    FarmerRegistration,
+    FarmingTip,
+    FieldPlot,
+    UserProfile,
+)
 
 
 @admin.register(Crop)
@@ -41,3 +49,21 @@ class FieldPlotAdmin(admin.ModelAdmin):
     list_display = ('plot_name', 'location', 'area_hectares', 'crop', 'irrigation_method', 'soil_moisture_pct', 'status', 'owner')
     list_filter = ('status', 'irrigation_method')
     search_fields = ('plot_name', 'location', 'crop__name')
+
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'location', 'specialty', 'has_avatar', 'updated_at')
+    search_fields = ('user__username', 'user__email', 'location', 'specialty')
+    readonly_fields = ('updated_at',)
+
+    @admin.display(boolean=True, description='Custom Avatar')
+    def has_avatar(self, obj):
+        return bool(obj.avatar)
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    list_display = ('subject', 'name', 'email', 'created_at')
+    search_fields = ('subject', 'name', 'email', 'message')
+    readonly_fields = ('created_at',)

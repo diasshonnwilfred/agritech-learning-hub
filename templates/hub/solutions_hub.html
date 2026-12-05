@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Agriculture Solutions — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Agriculture Solutions</li>
+      </ol>
+    </nav>
+    <span class="font-mono-tag text-success">DIGITAL FARMING · TELEMETRY &amp; RECORDS</span>
+    <h1 class="display-5 fw-bold mt-1 mb-2">Integrated Agriculture Solutions</h1>
+    <p class="opacity-90 mb-0" style="max-width: 720px;">
+      Practical digital tools for growers and agronomists — from farmer onboarding and paginated crop records to authenticated field plot tracking and profile workspaces.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="ag-card p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="ag-stat-icon"><i class="bi bi-person-vcard"></i></span>
+            <span class="ag-tag-pill">{{ farmers_count }} Registered</span>
+          </div>
+          <h2 class="h5 fw-bold">Farmer Registration Portal</h2>
+          <p class="small text-muted flex-grow-1">Onboard farms with real-time JavaScript validation for contact details, primary crop, and land area.</p>
+          <a href="{% url 'exp2_js_validation' %}" class="btn btn-botanical btn-sm align-self-start">Open Registration &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ag-card p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="ag-stat-icon"><i class="bi bi-flower1"></i></span>
+            <span class="ag-tag-pill">{{ crops_count }} Crops</span>
+          </div>
+          <h2 class="h5 fw-bold">Crop Management System</h2>
+          <p class="small text-muted flex-grow-1">Full database-backed CRUD workflow to create, filter, update, and safely archive crop varieties.</p>
+          <a href="{% url 'exp5_crop_list' %}" class="btn btn-botanical btn-sm align-self-start">Manage Crops &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ag-card p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="ag-stat-icon"><i class="bi bi-collection"></i></span>
+            <span class="ag-tag-pill">Paginated</span>
+          </div>
+          <h2 class="h5 fw-bold">Agricultural Records Explorer</h2>
+          <p class="small text-muted flex-grow-1">Efficient server-side Django Paginator browser across crops, farming tips, and registered farmers.</p>
+          <a href="{% url 'records_explorer' %}" class="btn btn-botanical btn-sm align-self-start">Explore Records &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ag-card p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="ag-stat-icon"><i class="bi bi-person-bounding-box"></i></span>
+            <span class="ag-tag-pill ag-tag-beige">Member Profile</span>
+          </div>
+          <h2 class="h5 fw-bold">User Profile &amp; Photo Studio</h2>
+          <p class="small text-muted flex-grow-1">Upload, preview, replace, or remove profile photographs with Pillow format and size validation.</p>
+          <a href="{% url 'profile' %}" class="btn btn-botanical btn-sm align-self-start">Manage Profile &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ag-card p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="ag-stat-icon"><i class="bi bi-geo-alt"></i></span>
+            <span class="ag-tag-pill">{{ plots_count }} Plots</span>
+          </div>
+          <h2 class="h5 fw-bold">Protected Field Plot Workspace</h2>
+          <p class="small text-muted flex-grow-1">Authenticated member dashboard for monitoring soil moisture percentages and irrigation methods.</p>
+          <a href="{% url 'dashboard' %}" class="btn btn-botanical btn-sm align-self-start">Open Workspace &rarr;</a>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="ag-card p-4 d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="ag-stat-icon"><i class="bi bi-shield-check"></i></span>
+            <span class="ag-tag-pill ag-tag-terracotta">Admin Portal</span>
+          </div>
+          <h2 class="h5 fw-bold">Site Administration &amp; Schema</h2>
+          <p class="small text-muted flex-grow-1">Inspect SQLite model counts and jump directly into Django's administrative management console.</p>
+          <a href="{% url 'exp3_django_admin' %}" class="btn btn-botanical btn-sm align-self-start">View Administration &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results{% if query %} for "{{ query }}"{% endif %} — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <h1 class="display-6 fw-bold mb-3">Search AgriTech Knowledge Base</h1>
+    <form class="row g-2" action="{% url 'search' %}" method="get" style="max-width: 680px;">
+      <div class="col-sm-9">
+        <input type="search" name="q" value="{{ query }}" class="form-control form-control-lg rounded-pill px-4" placeholder="Search crops, soil types, farming tips, updates, or labs...">
+      </div>
+      <div class="col-sm-3">
+        <button type="submit" class="btn btn-sun btn-lg w-100 rounded-pill">Search</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    {% if not query %}
+      <div class="ag-surface p-5 text-center">
+        <i class="bi bi-search fs-1 text-success mb-3 d-block"></i>
+        <h2 class="h4 fw-bold">Enter a Keyword to Search</h2>
+        <p class="text-muted mb-0">Try searching for <strong>Rice</strong>, <strong>Wheat</strong>, <strong>Irrigation</strong>, <strong>Drone</strong>, or <strong>CRUD</strong>.</p>
+      </div>
+    {% else %}
+      <p class="text-muted mb-4">
+        Found <strong>{{ total_results }}</strong> result(s) matching <strong>"{{ query }}"</strong>.
+      </p>
+
+      {% if total_results == 0 %}
+        <div class="ag-surface p-5 text-center">
+          <i class="bi bi-emoji-neutral fs-1 text-muted mb-3 d-block"></i>
+          <h2 class="h4 fw-bold">No Matching Records Found</h2>
+          <p class="text-muted mb-3">Try a broader keyword like "Alluvial", "Kharif", "Drip", or browse all experiments.</p>
+          <a href="{% url 'exp4_django_templates' %}" class="btn btn-forest">Browse Crop Directory</a>
+        </div>
+      {% endif %}
+
+      {% if matching_experiments %}
+        <h3 class="h5 fw-bold mb-3"><i class="bi bi-flask text-success me-2"></i>Lab Experiments ({{ matching_experiments|length }})</h3>
+        <div class="row g-3 mb-5">
+          {% for exp in matching_experiments %}
+            <div class="col-md-6">
+              <div class="ag-card p-3 d-flex justify-content-between align-items-center gap-3">
+                <div>
+                  <span class="ag-tag-pill mb-1">Lab {{ exp.number }}</span>
+                  <h4 class="h6 fw-bold mb-1">{{ exp.title }}</h4>
+                  <p class="small text-muted mb-0">{{ exp.description|truncatewords:16 }}</p>
+                </div>
+                <a href="{% url exp.url_name %}" class="btn btn-forest btn-sm flex-shrink-0">Open</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if crops %}
+        <h3 class="h5 fw-bold mb-3"><i class="bi bi-flower1 text-success me-2"></i>Crops ({{ crops.count }})</h3>
+        <div class="row g-4 mb-5">
+          {% for crop in crops %}
+            <div class="col-md-4">
+              <div class="ag-card p-3">
+                <div class="d-flex gap-3 align-items-center">
+                  <img src="{{ crop.image_url }}" alt="{{ crop.name }}" class="rounded-3" style="width: 72px; height: 72px; object-fit: cover;">
+                  <div>
+                    <span class="ag-tag-pill">{{ crop.season }}</span>
+                    <h4 class="h6 fw-bold mt-1 mb-0">{{ crop.name }}</h4>
+                    <small class="text-muted">{{ crop.soil_type }} · {{ crop.expected_yield }}</small>
+                  </div>
+                </div>
+                <div class="mt-3 d-flex justify-content-between">
+                  <a href="{{ crop.get_absolute_url }}" class="btn btn-outline-forest btn-sm">View Crop</a>
+                  <a href="{% url 'exp5_crop_update' crop.pk %}" class="btn btn-sm btn-light border">Edit in Exp 05</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if tips %}
+        <h3 class="h5 fw-bold mb-3"><i class="bi bi-lightbulb text-warning me-2"></i>Farming Tips ({{ tips.count }})</h3>
+        <div class="row g-3 mb-5">
+          {% for tip in tips %}
+            <div class="col-md-6">
+              <div class="ag-surface p-3">
+                <span class="ag-tag-pill mb-1">{{ tip.category }}</span>
+                <h4 class="h6 fw-bold">{{ tip.title }}</h4>
+                <p class="small text-muted mb-0">{{ tip.summary }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if updates %}
+        <h3 class="h5 fw-bold mb-3"><i class="bi bi-newspaper text-success me-2"></i>Agricultural Updates ({{ updates.count }})</h3>
+        <div class="row g-3">
+          {% for upd in updates %}
+            <div class="col-md-6">
+              <div class="ag-surface p-3">
+                <span class="ag-tag-pill ag-tag-sun mb-1">{{ upd.tag }}</span>
+                <h4 class="h6 fw-bold">{{ upd.title }}</h4>
+                <p class="small text-muted mb-0">{{ upd.summary }}</p>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

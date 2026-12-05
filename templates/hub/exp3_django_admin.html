@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Experiment 03 — Django Project &amp; Admin | AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'experiments_index' %}">Lab Experiments</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Experiment 03</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-warning">EXPERIMENT 03 · DJANGO PROJECT &amp; SITE ADMINISTRATION</span>
+        <h1 class="display-6 fw-bold mt-1 mb-2">Django Architecture, Models &amp; Admin Portal</h1>
+        <p class="opacity-90 mb-0" style="max-width: 700px;">
+          Complete Django project (<code>agritech_project</code>) with the <code>hub</code> app, SQLite ORM models, migrations, and customized Django Site Administration.
+        </p>
+      </div>
+      <a href="/admin/" class="btn btn-sun btn-lg" target="_blank" rel="noopener">
+        <i class="bi bi-shield-lock-fill me-2"></i>Launch Django Admin
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Admin Login Callout -->
+    <div class="ag-surface p-4 mb-5 border-start border-5 border-success">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <h2 class="h5 fw-bold mb-1"><i class="bi bi-key-fill text-success me-2"></i>Django Site Administration Access</h2>
+          <p class="small text-muted mb-2">
+            Log in at <code>/admin/</code> to inspect, filter, search, add, edit, and delete agricultural models directly from Django's built-in administrative interface.
+          </p>
+          <div class="d-flex flex-wrap gap-2 small">
+            <span class="badge bg-light text-dark border px-3 py-2">Admin URL: <strong>/admin/</strong></span>
+            <span class="badge bg-light text-dark border px-3 py-2">Admin Username: <strong>admin</strong></span>
+            <span class="badge bg-light text-dark border px-3 py-2">Password: <strong>AgriAdmin@2026</strong></span>
+          </div>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="/admin/" class="btn btn-forest"><i class="bi bi-box-arrow-up-right me-2"></i>Open Admin Login</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Model Registry Cards -->
+    <h2 class="h4 fw-bold mb-3">Registered SQLite Models &amp; Live Record Counts</h2>
+    <div class="row g-4 mb-5">
+      {% for m in model_stats %}
+        <div class="col-md-6 col-lg-4">
+          <div class="ag-card p-4 d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="ag-stat-icon"><i class="bi {{ m.icon }}"></i></span>
+                <span class="fs-4 fw-bold text-success">{{ m.count }} records</span>
+              </div>
+              <h3 class="h5 fw-bold">{{ m.name }}</h3>
+              <p class="small text-muted mb-3">{{ m.description }}</p>
+            </div>
+            <a href="{{ m.admin_url }}" class="btn btn-outline-forest btn-sm w-100">
+              Manage {{ m.name }} in Admin &rarr;
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- Live Field Plots Preview from DB -->
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="ag-surface p-4 h-100">
+          <h3 class="h5 fw-bold mb-3"><i class="bi bi-geo-alt text-success me-2"></i>Live FieldPlot Records (SQLite)</h3>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Plot Name</th>
+                  <th>Crop</th>
+                  <th>Irrigation</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for plot in sample_plots %}
+                  <tr>
+                    <td class="fw-semibold">{{ plot.plot_name }}</td>
+                    <td>{{ plot.crop.name|default:"—" }}</td>
+                    <td class="small">{{ plot.irrigation_method }}</td>
+                    <td>
+                      <span class="ag-tag-pill {% if plot.status == 'Needs Water' %}ag-tag-sun{% endif %}">{{ plot.status }}</span>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="ag-surface p-4 h-100">
+          <h3 class="h5 fw-bold mb-3"><i class="bi bi-folder2-open text-success me-2"></i>Project Structure Summary</h3>
+          <pre class="bg-dark text-light p-3 rounded-4 small mb-0">agritech_learning_hub/
+├── manage.py
+├── db.sqlite3
+├── agritech_project/
+│   ├── settings.py   # SQLite, Static, Auth, Messages
+│   └── urls.py       # /admin/ & hub URL routing
+├── hub/
+│   ├── models.py     # Crop, FarmingTip, AgriUpdate, FieldPlot
+│   ├── admin.py      # Custom ModelAdmin filters & search
+│   ├── forms.py      # CropForm, Signup, Login, FieldPlotForm
+│   └── views.py      # Full-stack views for Labs 1–6
+└── templates/ & static/</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

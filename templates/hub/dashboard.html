@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Protected Farmer Dashboard — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-warning"><i class="bi bi-lock-fill me-1"></i> PROTECTED ROUTE (@login_required)</span>
+        <h1 class="display-6 fw-bold mt-1 mb-1">Welcome, {{ user.first_name|default:user.username }}!</h1>
+        <p class="opacity-90 mb-0">
+          Active session for <strong>{{ user.username }}</strong> ({{ user.email|default:"No email set" }}) · Session TTL ~{{ session_expiry }}s
+        </p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'exp5_crop_list' %}" class="btn btn-sun btn-sm">Manage Crops</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-cream btn-sm"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <!-- Left: Protected Field Plot List -->
+      <div class="col-lg-8">
+        <div class="ag-surface p-4 h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 fw-bold mb-0"><i class="bi bi-geo-alt-fill text-success me-2"></i>My Field Plots &amp; Soil Telemetry</h2>
+            <span class="ag-tag-pill">{{ user_plots.count }} Plots</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Plot Name</th>
+                  <th>Crop</th>
+                  <th>Area</th>
+                  <th>Irrigation</th>
+                  <th>Moisture</th>
+                  <th>Status</th>
+                  <th class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for plot in user_plots %}
+                  <tr>
+                    <td>
+                      <div class="fw-bold">{{ plot.plot_name }}</div>
+                      <small class="text-muted">{{ plot.location }}</small>
+                    </td>
+                    <td>{{ plot.crop.name|default:"—" }}</td>
+                    <td>{{ plot.area_hectares }} ha</td>
+                    <td class="small">{{ plot.irrigation_method }}</td>
+                    <td>
+                      <div class="d-flex align-items-center gap-2">
+                        <div class="progress flex-grow-1" style="height: 8px; min-width: 60px;">
+                          <div class="progress-bar bg-success" style="width: {{ plot.soil_moisture_pct }}%;"></div>
+                        </div>
+                        <small class="fw-semibold">{{ plot.soil_moisture_pct }}%</small>
+                      </div>
+                    </td>
+                    <td>
+                      <span class="ag-tag-pill {% if plot.status == 'Needs Water' %}ag-tag-sun{% endif %}">{{ plot.status }}</span>
+                    </td>
+                    <td class="text-end">
+                      {% if plot.owner == user or user.is_staff %}
+                        <form method="post" class="d-inline">
+                          {% csrf_token %}
+                          <input type="hidden" name="action" value="delete_plot">
+                          <input type="hidden" name="plot_id" value="{{ plot.pk }}">
+                          <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove Plot"><i class="bi bi-trash3"></i></button>
+                        </form>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">No field plots assigned yet. Add one on the right!</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Add Field Plot Form -->
+      <div class="col-lg-4">
+        <div class="ag-surface p-4">
+          <h3 class="h5 fw-bold mb-3"><i class="bi bi-plus-circle text-success me-2"></i>Log New Field Plot</h3>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_plot">
+            <div class="d-grid gap-2">
+              <div>
+                <label class="form-label small fw-semibold mb-1">Plot Name</label>
+                {{ plot_form.plot_name }}
+              </div>
+              <div>
+                <label class="form-label small fw-semibold mb-1">Location</label>
+                {{ plot_form.location }}
+              </div>
+              <div class="row g-2">
+                <div class="col-6">
+                  <label class="form-label small fw-semibold mb-1">Area (ha)</label>
+                  {{ plot_form.area_hectares }}
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-semibold mb-1">Moisture (%)</label>
+                  {{ plot_form.soil_moisture_pct }}
+                </div>
+              </div>
+              <div>
+                <label class="form-label small fw-semibold mb-1">Crop</label>
+                {{ plot_form.crop }}
+              </div>
+              <div>
+                <label class="form-label small fw-semibold mb-1">Irrigation Method</label>
+                {{ plot_form.irrigation_method }}
+              </div>
+              <div>
+                <label class="form-label small fw-semibold mb-1">Status</label>
+                {{ plot_form.status }}
+              </div>
+              <button type="submit" class="btn btn-forest mt-2">Save Field Plot</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

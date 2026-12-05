@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ crop.name }} — Crop Profile | AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'exp4_django_templates' %}">Crops &amp; Tips</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ crop.name }}</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-warning">{{ crop.crop_type|upper }} · {{ crop.season|upper }} SEASON</span>
+        <h1 class="display-5 fw-bold mt-1 mb-0">{{ crop.name }}</h1>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'exp5_crop_update' crop.pk %}" class="btn btn-sun btn-sm"><i class="bi bi-pencil-square me-1"></i>Edit Crop</a>
+        <a href="{% url 'exp4_django_templates' %}" class="btn btn-outline-cream btn-sm">&larr; Back to Directory</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6">
+        <img src="{{ crop.image_url }}" alt="{{ crop.name }}" class="img-fluid rounded-4 shadow w-100" style="height: 410px; object-fit: cover;">
+      </div>
+      <div class="col-lg-6">
+        <div class="ag-surface p-4 p-md-5 h-100">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="ag-tag-pill">{{ crop.crop_type }}</span>
+            <span class="ag-tag-pill ag-tag-sun">{{ crop.season }}</span>
+            <span class="ag-tag-pill ag-tag-earth">{{ crop.soil_type }}</span>
+          </div>
+          <h2 class="h4 fw-bold mb-3">Agronomic Overview</h2>
+          <p class="text-muted mb-4">{{ crop.description }}</p>
+
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 bg-beige-soft">
+                <div class="small text-muted">Expected Yield</div>
+                <div class="fw-bold text-success">{{ crop.expected_yield }}</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 bg-beige-soft">
+                <div class="small text-muted">Optimal Soil Type</div>
+                <div class="fw-bold">{{ crop.soil_type }}</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 bg-beige-soft">
+                <div class="small text-muted">Water Requirement</div>
+                <div class="fw-bold">{{ crop.water_requirement }}</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-4 bg-beige-soft">
+                <div class="small text-muted">Ideal Temperature</div>
+                <div class="fw-bold">{{ crop.ideal_temp }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if related_crops %}
+      <div class="mt-5 pt-3">
+        <h3 class="h4 fw-bold mb-4">Other {{ crop.season }} Season Crops</h3>
+        <div class="row g-4">
+          {% for rel in related_crops %}
+            <div class="col-md-4">
+              <div class="ag-card p-3 d-flex align-items-center gap-3">
+                <img src="{{ rel.image_url }}" alt="{{ rel.name }}" class="rounded-3" style="width: 80px; height: 80px; object-fit: cover;">
+                <div>
+                  <span class="ag-tag-pill">{{ rel.crop_type }}</span>
+                  <h4 class="h6 fw-bold mt-1 mb-1">{{ rel.name }}</h4>
+                  <a href="{{ rel.get_absolute_url }}" class="small fw-semibold text-success text-decoration-none">View Profile &rarr;</a>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

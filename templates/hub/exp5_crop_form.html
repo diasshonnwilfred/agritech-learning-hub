@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} — Experiment 05 | AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'exp5_crop_list' %}">Experiment 05 (Crop CRUD)</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ mode }} Crop</li>
+      </ol>
+    </nav>
+    <span class="font-mono-tag text-warning">EXPERIMENT 05 · DJANGO ORM {{ mode|upper }}</span>
+    <h1 class="display-6 fw-bold mt-1 mb-0">{{ page_title }}</h1>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="ag-surface p-4 p-md-5">
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label for="{{ form.name.id_for_label }}" class="form-label fw-semibold">{{ form.name.label }} <span class="text-danger">*</span></label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="text-danger small mt-1">{{ form.name.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.crop_type.id_for_label }}" class="form-label fw-semibold">{{ form.crop_type.label }}</label>
+                {{ form.crop_type }}
+                {% if form.crop_type.errors %}<div class="text-danger small mt-1">{{ form.crop_type.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.season.id_for_label }}" class="form-label fw-semibold">{{ form.season.label }}</label>
+                {{ form.season }}
+                {% if form.season.errors %}<div class="text-danger small mt-1">{{ form.season.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.soil_type.id_for_label }}" class="form-label fw-semibold">{{ form.soil_type.label }}</label>
+                {{ form.soil_type }}
+                {% if form.soil_type.errors %}<div class="text-danger small mt-1">{{ form.soil_type.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.expected_yield.id_for_label }}" class="form-label fw-semibold">{{ form.expected_yield.label }} <span class="text-danger">*</span></label>
+                {{ form.expected_yield }}
+                {% if form.expected_yield.errors %}<div class="text-danger small mt-1">{{ form.expected_yield.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.water_requirement.id_for_label }}" class="form-label fw-semibold">{{ form.water_requirement.label }}</label>
+                {{ form.water_requirement }}
+                {% if form.water_requirement.errors %}<div class="text-danger small mt-1">{{ form.water_requirement.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-4">
+                <label for="{{ form.ideal_temp.id_for_label }}" class="form-label fw-semibold">{{ form.ideal_temp.label }}</label>
+                {{ form.ideal_temp }}
+                {% if form.ideal_temp.errors %}<div class="text-danger small mt-1">{{ form.ideal_temp.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-12">
+                <label for="{{ form.image_url.id_for_label }}" class="form-label fw-semibold">{{ form.image_url.label }}</label>
+                {{ form.image_url }}
+                <div class="form-text">Leave blank to automatically assign a real agricultural photo matching the crop type.</div>
+                {% if form.image_url.errors %}<div class="text-danger small mt-1">{{ form.image_url.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-md-12">
+                <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold">{{ form.description.label }} <span class="text-danger">*</span></label>
+                {{ form.description }}
+                {% if form.description.errors %}<div class="text-danger small mt-1">{{ form.description.errors|join:", " }}</div>{% endif %}
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  {{ form.is_featured }}
+                  <label for="{{ form.is_featured.id_for_label }}" class="form-check-label fw-semibold">{{ form.is_featured.label }}</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button type="submit" class="btn btn-forest px-4">
+                <i class="bi bi-check2-circle me-2"></i>{% if mode == 'Create' %}Create Crop Record{% else %}Save Changes{% endif %}
+              </button>
+              <a href="{% url 'exp5_crop_list' %}" class="btn btn-outline-secondary rounded-pill px-4">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

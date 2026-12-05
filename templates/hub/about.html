@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">About Us</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2">Cultivating Sustainable Futures Through Technology</h1>
+    <p class="lead opacity-90 mb-0" style="max-width: 720px;">
+      AgriTech Learning Hub unites environmental stewardship, modern agronomy, and full-stack software engineering to empower students, researchers, and growers.
+    </p>
+  </div>
+</section>
+
+<!-- Introduction to Agriculture & Technology -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-eyebrow"><i class="bi bi-globe-americas"></i> Our Mission</span>
+        <h2 class="display-6 fw-bold mb-3">Why Digital Agriculture Matters Today</h2>
+        <p class="text-muted">
+          Global food systems face rising climate variability, groundwater depletion, and soil organic loss. By pairing empirical field science with accessible web applications, agricultural communities can monitor crop health, plan seasonal rotations, and optimize every drop of water.
+        </p>
+        <p class="text-muted mb-4">
+          Currently tracking <strong>{{ crops_count }}</strong> crop profiles and <strong>{{ plots_count }}</strong> active field plots in our SQLite database, this platform demonstrates how clean web technology elevates real-world farm decision-making.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'experiments_index' %}" class="btn btn-forest">Explore the 6 Labs</a>
+          <a href="{% url 'exp2_js_validation' %}" class="btn btn-outline-forest">Register a Farmer</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img
+          src="https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1300&q=80"
+          alt="Golden terraced farmland across mountain slopes"
+          class="img-fluid rounded-4 shadow w-100"
+          style="height: 380px; object-fit: cover;"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Core Pillars -->
+<section class="py-5 bg-beige-soft">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width: 680px;">
+      <span class="section-eyebrow"><i class="bi bi-layers"></i> Four Agritech Pillars</span>
+      <h2 class="display-6 fw-bold">Core Domains of AgriTech Learning Hub</h2>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="ag-card p-0">
+          <div class="row g-0 h-100">
+            <div class="col-sm-5">
+              <img
+                src="https://images.unsplash.com/photo-1466443679475-4c93a5aa58ed?auto=format&fit=crop&w=900&q=80"
+                alt="Water-filled sustainable rice terraces"
+                class="w-100 h-100"
+                style="min-height: 220px; object-fit: cover;"
+              >
+            </div>
+            <div class="col-sm-7 p-4 d-flex flex-column justify-content-center">
+              <span class="ag-tag-pill align-self-start mb-2">Pillar 01</span>
+              <h3 class="h5 fw-bold">Sustainable Farming</h3>
+              <p class="small text-muted mb-0">
+                Soil-first practices including legume cover cropping, bio-composting, reduced tillage, and integrated pest management preserve biodiversity for future harvests.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="ag-card p-0">
+          <div class="row g-0 h-100">
+            <div class="col-sm-5">
+              <img
+                src="https://images.unsplash.com/photo-1725972281307-bc3da61c7575?auto=format&fit=crop&w=900&q=80"
+                alt="Controlled environment smart greenhouse facility"
+                class="w-100 h-100"
+                style="min-height: 220px; object-fit: cover;"
+              >
+            </div>
+            <div class="col-sm-7 p-4 d-flex flex-column justify-content-center">
+              <span class="ag-tag-pill align-self-start mb-2">Pillar 02</span>
+              <h3 class="h5 fw-bold">Smart Agriculture</h3>
+              <p class="small text-muted mb-0">
+                IoT soil moisture telemetry, automated greenhouse climate controls, and weather-adaptive irrigation triggers minimize waste and stabilize crop quality.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="ag-card p-0">
+          <div class="row g-0 h-100">
+            <div class="col-sm-5">
+              <img
+                src="https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=900&q=80"
+                alt="Organized rows of leafy green crops in field"
+                class="w-100 h-100"
+                style="min-height: 220px; object-fit: cover;"
+              >
+            </div>
+            <div class="col-sm-7 p-4 d-flex flex-column justify-content-center">
+              <span class="ag-tag-pill align-self-start mb-2">Pillar 03</span>
+              <h3 class="h5 fw-bold">Crop Management</h3>
+              <p class="small text-muted mb-0">
+                Structured relational databases track crop types, Kharif/Rabi/Zaid seasons, soil compatibility, and expected yields with live CRUD workflows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="ag-card p-0">
+          <div class="row g-0 h-100">
+            <div class="col-sm-5">
+              <img
+                src="https://images.unsplash.com/photo-1713952160156-bb59cac789a9?auto=format&fit=crop&w=900&q=80"
+                alt="Agricultural drone flying over green crop rows"
+                class="w-100 h-100"
+                style="min-height: 220px; object-fit: cover;"
+              >
+            </div>
+            <div class="col-sm-7 p-4 d-flex flex-column justify-content-center">
+              <span class="ag-tag-pill align-self-start mb-2">Pillar 04</span>
+              <h3 class="h5 fw-bold">Digital Farming</h3>
+              <p class="small text-muted mb-0">
+                Drone NDVI scouting, mobile farmer registration portals, and authenticated cloud dashboards bring real-time field intelligence directly to growers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Real Agricultural Photography Strip -->
+<section class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <span class="section-eyebrow"><i class="bi bi-camera"></i> Field Photography</span>
+        <h2 class="h3 fw-bold mb-0">Across Farms, Terraces &amp; Greenhouses</h2>
+      </div>
+      <a href="{% url 'exp1_html_css' %}" class="btn btn-outline-forest btn-sm">See Exp 01 Gallery</a>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=800&q=80" alt="Golden wheat field" class="img-fluid rounded-4 shadow-sm w-100" style="height: 190px; object-fit: cover;">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1777377371993-734aaec2fe22?auto=format&fit=crop&w=800&q=80" alt="Farmers harvesting in field" class="img-fluid rounded-4 shadow-sm w-100" style="height: 190px; object-fit: cover;">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1692369584496-3216a88f94c1?auto=format&fit=crop&w=800&q=80" alt="Field irrigation rig" class="img-fluid rounded-4 shadow-sm w-100" style="height: 190px; object-fit: cover;">
+      </div>
+      <div class="col-6 col-md-3">
+        <img src="https://images.unsplash.com/photo-1527847263472-aa5338d178b8?auto=format&fit=crop&w=800&q=80" alt="Agricultural machinery in field" class="img-fluid rounded-4 shadow-sm w-100" style="height: 190px; object-fit: cover;">
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Experiment 02 — JavaScript Form Validation | AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'experiments_index' %}">Lab Experiments</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Experiment 02</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-warning">EXPERIMENT 02 · JAVASCRIPT FORM VALIDATION</span>
+        <h1 class="display-6 fw-bold mt-1 mb-2">Interactive Farmer Registration Portal</h1>
+        <p class="opacity-90 mb-0" style="max-width: 680px;">
+          Real-time client-side JavaScript validation (required fields, email format, phone digit rules, positive land area) paired with live SQLite persistence.
+        </p>
+      </div>
+      <span class="badge bg-warning text-dark fs-6 rounded-pill px-3 py-2">
+        <i class="bi bi-people-fill me-1"></i> <span id="totalFarmersCount">{{ total_registered }}</span> Farmers Registered
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <!-- Left: Interactive Registration Form -->
+      <div class="col-lg-7">
+        <div class="ag-surface p-4 p-md-5">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h4 fw-bold mb-0"><i class="bi bi-person-vcard text-success me-2"></i>Farmer Registration Form</h2>
+            <span class="ag-tag-pill">ES6 Vanilla JS</span>
+          </div>
+          <p class="small text-muted mb-4">
+            Try submitting empty or malformed fields to observe instant per-field JavaScript validation, or enter valid details to register a farmer into the live roster.
+          </p>
+
+          <div id="validationFeedbackBanner" class="d-none" role="alert"></div>
+
+          <form id="farmerRegistrationForm" data-api-url="{% url 'exp2_register_api' %}" novalidate>
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="id_farmer_name" class="form-label fw-semibold">Farmer Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="id_farmer_name" name="farmer_name" placeholder="e.g. Priya Sharma">
+                <div id="error_farmer_name" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="id_email" name="email" placeholder="e.g. priya@greenfarm.org">
+                <div id="error_email" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="id_phone" name="phone" placeholder="e.g. +91 98765 43210">
+                <div id="error_phone" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_location" class="form-label fw-semibold">Location <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="id_location" name="location" placeholder="e.g. Pune, Maharashtra">
+                <div id="error_location" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_crop_type" class="form-label fw-semibold">Primary Crop Type <span class="text-danger">*</span></label>
+                <select class="form-select" id="id_crop_type" name="crop_type">
+                  <option value="">-- Select Primary Crop --</option>
+                  <option value="Rice">Rice (Paddy)</option>
+                  <option value="Wheat">Wheat</option>
+                  <option value="Maize / Corn">Maize / Corn</option>
+                  <option value="Vegetables & Horticulture">Vegetables &amp; Horticulture</option>
+                  <option value="Pulses & Legumes">Pulses &amp; Legumes</option>
+                  <option value="Cotton / Cash Crop">Cotton / Cash Crop</option>
+                  <option value="Orchard & Fruit">Orchard &amp; Fruit</option>
+                </select>
+                <div id="error_crop_type" class="invalid-feedback"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="id_land_area" class="form-label fw-semibold">Land Area (Acres) <span class="text-danger">*</span></label>
+                <input type="number" step="0.01" min="0.1" class="form-control" id="id_land_area" name="land_area" placeholder="e.g. 8.5">
+                <div id="error_land_area" class="invalid-feedback"></div>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button type="submit" id="submitFarmerBtn" class="btn btn-forest px-4">
+                <i class="bi bi-check2-circle me-2"></i>Validate &amp; Register Farmer
+              </button>
+              <button type="button" id="resetFormBtn" class="btn btn-outline-secondary rounded-pill px-4">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Live Roster & Validation Rules -->
+      <div class="col-lg-5 d-grid gap-4 align-content-start">
+        <div class="ag-surface p-4">
+          <h3 class="h5 fw-bold mb-3"><i class="bi bi-shield-check text-success me-2"></i>JS Validation Rules Active</h3>
+          <ul class="list-unstyled small d-grid gap-2 mb-0">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Required Fields:</strong> Blocks empty submission across all 6 inputs.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Farmer Name:</strong> Minimum 3 alphabetic characters.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Email:</strong> Verified against standard RFC-style regex.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Phone:</strong> 10–15 numeric digits with optional country prefix.</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Land Area:</strong> Strictly positive numeric acreage (&gt; 0).</li>
+          </ul>
+        </div>
+
+        <div class="ag-surface p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h5 fw-bold mb-0"><i class="bi bi-table text-success me-2"></i>Recent Registered Farmers</h3>
+            <a href="/admin/hub/farmerregistration/" class="small text-success text-decoration-none fw-semibold">Admin &rarr;</a>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Name</th>
+                  <th>Crop</th>
+                  <th>Area</th>
+                  <th>Location</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody id="registeredFarmersTableBody">
+                {% for farmer in recent_farmers %}
+                  <tr>
+                    <td class="fw-semibold">{{ farmer.farmer_name }}</td>
+                    <td><span class="ag-tag-pill">{{ farmer.crop_type }}</span></td>
+                    <td>{{ farmer.land_area }} ac</td>
+                    <td>{{ farmer.location }}</td>
+                    <td class="small text-muted">{{ farmer.phone }}</td>
+                  </tr>
+                {% empty %}
+                  <tr id="noFarmersRow">
+                    <td colspan="5" class="text-center text-muted py-3">No farmers registered yet.</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/exp2_validation.js' %}"></script>
+{% endblock %}
+

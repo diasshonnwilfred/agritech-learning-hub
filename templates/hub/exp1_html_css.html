@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 01 — Pure HTML5 &amp; CSS3 Agriculture Webpage | AgriTech Learning Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/exp1_pure.css' %}">
+</head>
+<body>
+
+  <!-- Experiment 1 Pure CSS Navigation Bar -->
+  <header class="exp1-header">
+    <div class="exp1-container exp1-nav">
+      <a href="#top" class="exp1-logo">
+        <span class="exp1-logo-badge">EXP 01</span>
+        <span>VerdantFields Pure HTML &amp; CSS</span>
+      </a>
+      <nav aria-label="Experiment 1 Navigation">
+        <ul class="exp1-nav-links">
+          <li><a href="#gallery">Field Gallery</a></li>
+          <li><a href="#practices">Farming Practices</a></li>
+          <li><a href="#footer">About Lab 01</a></li>
+          <li><a href="{% url 'home' %}" class="exp1-back-pill">&larr; Back to AgriTech Hub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="exp1-hero">
+    <img
+      src="https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1600&q=80"
+      alt="Expansive golden wheat field under a clear sky"
+      class="exp1-hero-img"
+    >
+    <div class="exp1-hero-scrim"></div>
+    <div class="exp1-container exp1-hero-content">
+      <span class="exp1-eyebrow">Laboratory Experiment 01 · Pure HTML5 &amp; CSS3</span>
+      <h1>Cultivating Modern Agriculture With Semantic Web Foundations</h1>
+      <p>
+        This standalone webpage is crafted exclusively with semantic HTML5 elements and custom CSS3 (Grid, Flexbox, CSS Variables, and responsive media queries) — zero external CSS frameworks.
+      </p>
+      <div class="exp1-btn-row">
+        <a href="#gallery" class="exp1-btn exp1-btn-primary">Explore Field Gallery</a>
+        <a href="#practices" class="exp1-btn exp1-btn-ghost">Agronomy Practices</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pure CSS Grid Photo Gallery -->
+  <section id="gallery" class="exp1-section">
+    <div class="exp1-container">
+      <div class="exp1-section-head">
+        <h2>Real Agricultural Field Gallery</h2>
+        <p>Responsive CSS Grid layout showcasing real farming environments, machinery, irrigation, and staple crops.</p>
+      </div>
+
+      <div class="exp1-gallery-grid">
+        <figure class="exp1-gallery-item">
+          <img src="https://images.unsplash.com/photo-1709412443558-2a83ec415748?auto=format&fit=crop&w=900&q=80" alt="Lush green rice paddy fields">
+          <figcaption class="exp1-gallery-caption">
+            <strong>Rice Paddy Cultivation</strong>
+            <span>Lush irrigated monsoon rice fields</span>
+          </figcaption>
+        </figure>
+
+        <figure class="exp1-gallery-item">
+          <img src="https://images.unsplash.com/photo-1527847263472-aa5338d178b8?auto=format&fit=crop&w=900&q=80" alt="Agricultural tractor working in a farm field">
+          <figcaption class="exp1-gallery-caption">
+            <strong>Agricultural Machinery</strong>
+            <span>Precision field preparation at golden hour</span>
+          </figcaption>
+        </figure>
+
+        <figure class="exp1-gallery-item">
+          <img src="https://images.unsplash.com/photo-1692369584496-3216a88f94c1?auto=format&fit=crop&w=900&q=80" alt="Center pivot irrigation system spraying water over crops">
+          <figcaption class="exp1-gallery-caption">
+            <strong>Irrigation Systems</strong>
+            <span>Automated center-pivot water delivery</span>
+          </figcaption>
+        </figure>
+
+        <figure class="exp1-gallery-item">
+          <img src="https://images.unsplash.com/photo-1777377371993-734aaec2fe22?auto=format&fit=crop&w=900&q=80" alt="Farmers harvesting crops together in the field">
+          <figcaption class="exp1-gallery-caption">
+            <strong>Farmers in the Field</strong>
+            <span>Community harvest &amp; manual crop care</span>
+          </figcaption>
+        </figure>
+
+        <figure class="exp1-gallery-item">
+          <img src="https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=900&q=80" alt="Controlled leafy greens agricultural facility">
+          <figcaption class="exp1-gallery-caption">
+            <strong>Smart Greenhouses</strong>
+            <span>Controlled climate horticulture</span>
+          </figcaption>
+        </figure>
+
+        <figure class="exp1-gallery-item">
+          <img src="https://images.unsplash.com/photo-1646928998297-5fb2a10aca27?auto=format&fit=crop&w=900&q=80" alt="Aerial view of terraced rice agriculture">
+          <figcaption class="exp1-gallery-caption">
+            <strong>Terraced Agro-Ecosystems</strong>
+            <span>Contour water retention across hills</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agricultural Information Cards -->
+  <section id="practices" class="exp1-section exp1-section-beige">
+    <div class="exp1-container">
+      <div class="exp1-section-head">
+        <h2>Core Agricultural Information Cards</h2>
+        <p>Built with pure CSS Flexbox/Grid, custom hover elevation, and nature-inspired color tokens.</p>
+      </div>
+
+      <div class="exp1-cards-grid">
+        <article class="exp1-info-card">
+          <span class="exp1-card-badge">01 · Soil Science</span>
+          <h3>Organic Soil Health</h3>
+          <p>Enriching topsoil with vermicompost, biochar, and cover crops improves microbial diversity and moisture retention.</p>
+        </article>
+
+        <article class="exp1-info-card">
+          <span class="exp1-card-badge">02 · Water Tech</span>
+          <h3>Precision Irrigation</h3>
+          <p>Drip manifolds and root-zone moisture sensing deliver water directly to roots, minimizing evaporation losses.</p>
+        </article>
+
+        <article class="exp1-info-card">
+          <span class="exp1-card-badge">03 · Agronomy</span>
+          <h3>Seasonal Crop Rotation</h3>
+          <p>Rotating cereals with nitrogen-fixing legumes naturally replenishes soil fertility and disrupts pest cycles.</p>
+        </article>
+
+        <article class="exp1-info-card">
+          <span class="exp1-card-badge">04 · Sustainability</span>
+          <h3>Integrated Pest Control</h3>
+          <p>Combining beneficial insects, pheromone traps, and botanical sprays keeps harvests clean and ecosystems resilient.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pure CSS Footer -->
+  <footer id="footer" class="exp1-footer">
+    <div class="exp1-container exp1-footer-grid">
+      <div>
+        <strong>Experiment 01 — Pure HTML5 &amp; CSS3 Agriculture Webpage</strong>
+        <p style="font-size: 0.9rem; opacity: 0.85; margin-top: 0.25rem;">
+          Demonstrating responsive Flexbox &amp; CSS Grid design without external UI frameworks.
+        </p>
+      </div>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'exp2_js_validation' %}">Next: Experiment 02 &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

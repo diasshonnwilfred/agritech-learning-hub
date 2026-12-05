@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Laboratory Experiments (1–6) — AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Lab Experiments</li>
+      </ol>
+    </nav>
+    <h1 class="display-5 fw-bold mb-2">Six Web Development Laboratory Experiments</h1>
+    <p class="lead opacity-90 mb-0" style="max-width: 720px;">
+      Explore every layer of the web stack — from pure semantic HTML5 &amp; CSS3 and JavaScript form validation to Django Admin, dynamic template rendering, SQLite ORM CRUD, and user authentication.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for exp in experiments %}
+        <div class="col-md-6 col-lg-4">
+          <article class="ag-card d-flex flex-column">
+            <div class="ag-card-img-wrap">
+              <img src="{{ exp.image }}" alt="{{ exp.title }}">
+              <span class="ag-exp-badge">EXPERIMENT {{ exp.number }}</span>
+            </div>
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                {% for tag in exp.tags %}
+                  <span class="ag-tag-pill">{{ tag }}</span>
+                {% endfor %}
+              </div>
+              <h2 class="h5 fw-bold mb-1">
+                <i class="bi {{ exp.icon }} text-success me-1"></i> {{ exp.title }}
+              </h2>
+              <div class="small text-success fw-semibold mb-2">{{ exp.subtitle }}</div>
+              <p class="small text-muted flex-grow-1 mb-4">{{ exp.description }}</p>
+              <a href="{% url exp.url_name %}" class="btn btn-forest w-100">
+                Explore Experiment <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

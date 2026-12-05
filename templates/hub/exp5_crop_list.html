@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block title %}Experiment 05 — Crop Management System (ORM CRUD) | AgriTech Learning Hub{% endblock %}
+
+{% block content %}
+<section class="ag-page-banner">
+  <div class="container">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'experiments_index' %}">Lab Experiments</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Experiment 05</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="font-mono-tag text-warning">EXPERIMENT 05 · DJANGO ORM CRUD OPERATIONS</span>
+        <h1 class="display-6 fw-bold mt-1 mb-2">Crop Management System</h1>
+        <p class="opacity-90 mb-0" style="max-width: 680px;">
+          Create, Read, Update, and Delete crop records directly in the SQLite database using Django ORM models and forms.
+        </p>
+      </div>
+      <a href="{% url 'exp5_crop_create' %}" class="btn btn-sun btn-lg">
+        <i class="bi bi-plus-circle-fill me-2"></i>Add New Crop
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Summary & Search Filter Bar -->
+    <div class="ag-surface p-4 mb-4">
+      <form method="get" action="{% url 'exp5_crop_list' %}" class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small fw-bold mb-1">Search Crops</label>
+          <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Name, soil, yield, description...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-bold mb-1">Crop Type</label>
+          <select name="crop_type" class="form-select">
+            <option value="">All Types</option>
+            {% for ct in crop_types %}
+              <option value="{{ ct }}" {% if selected_type == ct %}selected{% endif %}>{{ ct }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-bold mb-1">Season</label>
+          <select name="season" class="form-select">
+            <option value="">All Seasons</option>
+            {% for s in seasons %}
+              <option value="{{ s }}" {% if selected_season == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button type="submit" class="btn btn-forest w-100">Filter</button>
+          {% if query or selected_type or selected_season %}
+            <a href="{% url 'exp5_crop_list' %}" class="btn btn-outline-secondary">Reset</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+      <div class="small text-muted">
+        Showing <strong>{{ crops.count }}</strong> of <strong>{{ total_crops }}</strong> total crop records in SQLite ({{ featured_count }} featured).
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{% url 'exp5_crop_create' %}" class="btn btn-sm btn-forest"><i class="bi bi-plus-lg me-1"></i>Create Crop</a>
+      </div>
+    </div>
+
+    <!-- CRUD Records Table -->
+    <div class="ag-surface overflow-hidden">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Crop</th>
+              <th>Crop Type</th>
+              <th>Season</th>
+              <th>Soil Type</th>
+              <th>Expected Yield</th>
+              <th>Description</th>
+              <th class="text-end">CRUD Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for crop in crops %}
+              <tr>
+                <td>
+                  <div class="d-flex align-items-center gap-3">
+                    <img src="{{ crop.image_url }}" alt="{{ crop.name }}" class="rounded-3 flex-shrink-0" style="width: 56px; height: 48px; object-fit: cover;">
+                    <div>
+                      <a href="{{ crop.get_absolute_url }}" class="fw-bold text-dark text-decoration-none">{{ crop.name }}</a>
+                      {% if crop.is_featured %}
+                        <span class="badge text-bg-warning ms-1">Featured</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                </td>
+                <td><span class="ag-tag-pill">{{ crop.crop_type }}</span></td>
+                <td><span class="ag-tag-pill ag-tag-sun">{{ crop.season }}</span></td>
+                <td>{{ crop.soil_type }}</td>
+                <td class="fw-semibold text-success">{{ crop.expected_yield }}</td>
+                <td class="small text-muted" style="max-width: 260px;">{{ crop.description|truncatewords:14 }}</td>
+                <td class="text-end text-nowrap">
+                  <a href="{{ crop.get_absolute_url }}" class="btn btn-sm btn-outline-secondary" title="View"><i class="bi bi-eye"></i></a>
+                  <a href="{% url 'exp5_crop_update' crop.pk %}" class="btn btn-sm btn-outline-success" title="Edit"><i class="bi bi-pencil-square me-1"></i>Edit</a>
+                  <a href="{% url 'exp5_crop_delete' crop.pk %}" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash3 me-1"></i>Delete</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="7" class="text-center py-5 text-muted">
+                  No crop records found. <a href="{% url 'exp5_crop_create' %}" class="fw-bold text-success">Create your first crop record &rarr;</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+

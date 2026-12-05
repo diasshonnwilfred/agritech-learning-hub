@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AgriTech Learning Hub — Growing Knowledge, Cultivating Innovation{% endblock %}</title>
+  <meta name="description" content="AgriTech Learning Hub: Modern agricultural technology platform demonstrating full-stack web development experiments with HTML5, CSS3, JavaScript, and Django.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Nature-Inspired Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg sticky-top ag-navbar" aria-label="Main Navigation">
+    <div class="container">
+      <a class="ag-brand" href="{% url 'home' %}">
+        <span class="ag-brand-mark"><i class="bi bi-seedling-fill"></i><i class="bi bi-flower1"></i></span>
+        <span>
+          <span class="ag-brand-title">AgriTech Learning Hub</span>
+          <span class="ag-brand-sub">Growing Knowledge · Cultivating Innovation</span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#agMainNav" aria-controls="agMainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="agMainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle {% if 'exp' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'experiments_index' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Lab Experiments
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item fw-semibold" href="{% url 'experiments_index' %}"><i class="bi bi-grid-3x3-gap me-2 text-success"></i>All 6 Experiments Overview</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'exp1_html_css' %}"><span class="badge text-bg-success me-2">01</span>HTML5 &amp; CSS3 Webpage</a></li>
+              <li><a class="dropdown-item" href="{% url 'exp2_js_validation' %}"><span class="badge text-bg-success me-2">02</span>JS Form Validation</a></li>
+              <li><a class="dropdown-item" href="{% url 'exp3_django_admin' %}"><span class="badge text-bg-success me-2">03</span>Django Project &amp; Admin</a></li>
+              <li><a class="dropdown-item" href="{% url 'exp4_django_templates' %}"><span class="badge text-bg-success me-2">04</span>Dynamic Templates &amp; Crops</a></li>
+              <li><a class="dropdown-item" href="{% url 'exp5_crop_list' %}"><span class="badge text-bg-success me-2">05</span>ORM Crop CRUD System</a></li>
+              <li><a class="dropdown-item" href="{% url 'exp6_auth' %}"><span class="badge text-bg-success me-2">06</span>User Auth &amp; Sessions</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if request.resolver_match.url_name == 'exp4_django_templates' or request.resolver_match.url_name == 'crop_detail' %}active{% endif %}" href="{% url 'exp4_django_templates' %}">Crops &amp; Tips</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if 'exp5' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'exp5_crop_list' %}">Crop Manager</a>
+          </li>
+        </ul>
+
+        <!-- Search Form -->
+        <form class="d-flex ag-search-form me-lg-3" action="{% url 'search' %}" method="get" role="search">
+          <input class="form-control form-control-sm" type="search" name="q" value="{{ request.GET.q|default:'' }}" placeholder="Search crops, tips, labs..." aria-label="Search">
+          <button class="btn ag-search-btn btn-sm" type="submit" aria-label="Submit search"><i class="bi bi-search"></i></button>
+        </form>
+
+        <!-- Authentication Controls -->
+        <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+          {% if user.is_authenticated %}
+            <div class="dropdown">
+              <button class="btn btn-sun btn-sm dropdown-toggle d-inline-flex align-items-center gap-1" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-person-circle"></i>
+                <span>{{ user.username }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-2 text-success"></i>Farmer Dashboard</a></li>
+                {% if user.is_staff %}
+                  <li><a class="dropdown-item" href="/admin/"><i class="bi bi-shield-lock me-2 text-warning"></i>Django Admin</a></li>
+                {% endif %}
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <form method="post" action="{% url 'logout' %}" class="px-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger w-100"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+                  </form>
+                </li>
+              </ul>
+            </div>
+          {% else %}
+            <a href="{% url 'login' %}" class="btn btn-outline-cream btn-sm">Login</a>
+            <a href="{% url 'signup' %}" class="btn btn-sun btn-sm">Sign Up</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Django Flash Messages -->
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show rounded-4 shadow-sm mb-2" role="alert">
+          <i class="bi bi-info-circle-fill me-2"></i>{{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="ag-footer mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="ag-brand-mark"><i class="bi bi-flower1"></i></span>
+            <div>
+              <h5 class="mb-0">AgriTech Learning Hub</h5>
+              <small class="text-warning">Growing Knowledge, Cultivating Innovation</small>
+            </div>
+          </div>
+          <p class="small mb-3">
+            An interactive agricultural technology platform built with HTML5, CSS3, JavaScript, Bootstrap 5, and Django ORM — demonstrating six live full-stack web engineering laboratory experiments.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="{% url 'experiments_index' %}" class="btn btn-sun btn-sm">Explore All 6 Labs</a>
+            <a href="/admin/" class="btn btn-outline-cream btn-sm">Django Admin</a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+          <h5>Laboratory Experiments</h5>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="{% url 'exp1_html_css' %}">Exp 01 · Pure HTML5 &amp; CSS3</a></li>
+            <li><a href="{% url 'exp2_js_validation' %}">Exp 02 · JS Form Validation</a></li>
+            <li><a href="{% url 'exp3_django_admin' %}">Exp 03 · Django Project &amp; Admin</a></li>
+            <li><a href="{% url 'exp4_django_templates' %}">Exp 04 · Dynamic Templates</a></li>
+            <li><a href="{% url 'exp5_crop_list' %}">Exp 05 · ORM Crop CRUD</a></li>
+            <li><a href="{% url 'exp6_auth' %}">Exp 06 · Auth &amp; Sessions</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h5>Platform Pages</h5>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'exp4_django_templates' %}">Crops &amp; Tips</a></li>
+            <li><a href="{% url 'exp5_crop_list' %}">Crop Management</a></li>
+            <li><a href="{% url 'dashboard' %}">Member Dashboard</a></li>
+            <li><a href="{% url 'search' %}">Global Search</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Agricultural Focus</h5>
+          <ul class="list-unstyled d-grid gap-2 small">
+            <li><i class="bi bi-check2-circle text-warning me-2"></i>Precision Drip &amp; Sensor Telemetry</li>
+            <li><i class="bi bi-check2-circle text-warning me-2"></i>Sustainable Soil &amp; Crop Rotation</li>
+            <li><i class="bi bi-check2-circle text-warning me-2"></i>Drone NDVI Canopy Scouting</li>
+            <li><i class="bi bi-check2-circle text-warning me-2"></i>SQLite ORM Agricultural Records</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ag-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <span>&copy; {% now "Y" %} AgriTech Learning Hub · Full-Stack Agriculture &amp; Web Lab Platform</span>
+        <span>Built with Django {{ django_version|default:"6" }}, SQLite &amp; Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="agBackToTop" class="ag-back-to-top" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
+

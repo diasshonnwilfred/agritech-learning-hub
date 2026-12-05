@@ -24,8 +24,8 @@ INDIAN_AGRICULTURE_TYPES = [
         'crops': 'Cotton, sugarcane, soybean, oilseeds, commercial grains',
         'climate': 'Irrigated plains & productive black-soil belts',
         'regions': 'Punjab, Haryana, Gujarat, Maharashtra, and Andhra Pradesh',
-        'image': 'https://images.unsplash.com/photo-1527847263472-aa5338d178b8?auto=format&fit=crop&w=1000&q=80',
-        'alt': 'Modern agricultural tractor working across a large commercial crop field',
+        'image': 'https://images.unsplash.com/photo-1535379453347-1ffd615e2e08?auto=format&fit=crop&w=1000&q=80',
+        'alt': 'Aerial view of combine harvester unloading grain into commercial trailer',
     },
     {
         'number': '03',

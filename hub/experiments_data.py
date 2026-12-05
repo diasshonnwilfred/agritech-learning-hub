@@ -8,7 +8,7 @@ EXPERIMENTS = [
             'A hand-crafted, framework-free agriculture webpage demonstrating semantic HTML5, '
             'responsive CSS Grid & Flexbox layouts, hero imagery, photo gallery, and info cards.'
         ),
-        'image': 'https://images.unsplash.com/photo-1483871788521-4f224a86e166?auto=format&fit=crop&w=1200&q=80',
+        'image': 'https://images.unsplash.com/photo-1787755930031-d360b0855bd4?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'exp1_html_css',
         'tags': ['HTML5', 'CSS3', 'Flexbox & Grid'],
         'icon': 'bi-filetype-html',
@@ -92,7 +92,7 @@ EXPERIMENTS = [
             'Authenticated user profile system supporting avatar upload, replacement, removal, default fallback, '
             'JPG/PNG binary validation via Pillow, file size limits, and instant client-side previews.'
         ),
-        'image': 'https://images.unsplash.com/photo-1491497895121-1334fc14d8c9?auto=format&fit=crop&w=1200&q=80',
+        'image': 'https://images.unsplash.com/photo-1786206771329-63200fe8c7d7?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'profile',
         'tags': ['ImageField', 'Pillow Validation', 'Media Root'],
         'icon': 'bi-person-bounding-box',
@@ -106,7 +106,7 @@ EXPERIMENTS = [
             'Server-side Django Paginator explorer across Crops, Farming Tips, and Registered Farmers with '
             'configurable page sizes, numbered pages, search preservation, and invalid-page handling.'
         ),
-        'image': 'https://images.unsplash.com/photo-1758004071806-4e6c85984f51?auto=format&fit=crop&w=1200&q=80',
+        'image': 'https://images.unsplash.com/photo-1500320821405-8fc1732209ca?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'records_explorer',
         'tags': ['Paginator', 'Query Params', 'Efficient SQL'],
         'icon': 'bi-collection',
@@ -120,7 +120,7 @@ EXPERIMENTS = [
             'Production-ready settings using environment variables, WhiteNoise static asset compression, '
             'Gunicorn Procfile, Render blueprint, requirements.txt, and deployment documentation.'
         ),
-        'image': 'https://images.unsplash.com/photo-1646928998297-5fb2a10aca27?auto=format&fit=crop&w=1200&q=80',
+        'image': 'https://images.unsplash.com/photo-1583746033310-eff96ab31a39?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'deployment_overview',
         'tags': ['WhiteNoise', 'Gunicorn', 'Env Security'],
         'icon': 'bi-cloud-check',
@@ -134,7 +134,7 @@ EXPERIMENTS = [
             'Unified full-stack platform combining Auth, Profiles, Pagination, CRUD, Indian Agriculture Knowledge, '
             'Contact inquiries, automated testing, and structured main/dev Git branch workflow.'
         ),
-        'image': 'https://images.unsplash.com/photo-1788122137592-ea63aa184102?auto=format&fit=crop&w=1200&q=80',
+        'image': 'https://images.unsplash.com/photo-1545309451-fc04a9c4bc5b?auto=format&fit=crop&w=1200&q=80',
         'url_name': 'solutions_hub',
         'tags': ['Full-Stack', 'Git Workflow', 'End-to-End QA'],
         'icon': 'bi-git',

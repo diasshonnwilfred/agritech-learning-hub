@@ -1,15 +1,28 @@
+databases:
+  - name: agritech-hub-db
+    plan: free
+    databaseName: agritech_hub
+    user: agritech_user
+
 services:
   - type: web
     name: agritech-learning-hub
+    plan: free
     runtime: python
-    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput
-    startCommand: gunicorn agritech_project.wsgi:application --bind 0.0.0.0:$PORT
+    buildCommand: "./build.sh"
+    startCommand: "python -m gunicorn agritech_project.wsgi:application --bind 0.0.0.0:$PORT --log-file -"
     envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agritech-hub-db
+          property: connectionString
       - key: DJANGO_DEBUG
         value: "False"
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
-      - key: PYTHON_VERSION
-        value: "3.13.15"
+      - key: WEB_CONCURRENCY
+        value: "2"
